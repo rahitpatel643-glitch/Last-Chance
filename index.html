@@ -65,27 +65,27 @@ button.s{border:2px solid var(--pr)}
 :root[data-theme="dark"]{--bg:#14112e;--card:#211c46;--tx:#f4f2ff;--mu:#a9a5d4;--pr:#ff8ee0;--pt:#14112e;--bd:#332c66;--lv:#3a2f7a}
 body{padding-bottom:110px}
 h1{display:block;font-size:28px;margin:0;line-height:1.1}
-.brand{display:inline-block;background:var(--pk);color:#14112e;border-radius:99px;padding:1px 12px;font:700 13px var(--hd);margin-bottom:4px}
-.av{position:relative;width:46px;height:46px;padding:0;border-radius:50%;background:var(--lv);color:var(--tx);font-size:13px}
+.brand{display:inline-block;background:var(--pk);color:var(--pkt,#14112e);border-radius:99px;padding:1px 12px;font:700 13px var(--hd);margin-bottom:4px}
+.av{position:relative;width:46px;height:46px;padding:0;border-radius:50%;background:var(--lv);color:var(--lvt,var(--tx));font-size:13px}
 .dot{position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#ff4d4d;border:2px solid var(--bg)}
 .card{border:0;border-radius:26px;padding:14px;box-shadow:none}
 .grid .card:active{transform:scale(.98);border:0}
 .pr{background:none;padding:0;font-size:22px;font-weight:800;color:var(--tx)}
-.hero{background:var(--lv);color:var(--tx);justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:8px;padding:18px;min-height:0;border-radius:28px}
+.hero{background:var(--lv);color:var(--lvt,var(--tx));justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:8px;padding:18px;min-height:0;border-radius:28px}
 .ht{flex:1}.ht b{display:block;font:700 19px/1.25 var(--hd)}
-.hero small{color:var(--tx);opacity:.8}
+.hero small{color:var(--lvt,var(--tx));opacity:.8}
 .hero button{margin-top:12px}
 .hero svg{width:40%;max-width:170px;flex:none}
 .ph{color:#14112e;background:linear-gradient(135deg,#c5bff7,#ff8ee0)}
 .ph.c1{background:linear-gradient(135deg,#ffb36b,#ffd9a8)}.ph.c2{background:linear-gradient(135deg,#a7efd3,#c9f5e4)}
 .th{border-radius:20px}
 .tg{display:flex;gap:6px;margin:4px 0 8px}
-.tg span{background:var(--lv);color:var(--tx);border-radius:99px;padding:2px 12px;font-size:12px;font-weight:500}
+.tg span{background:var(--lv);color:var(--lvt,var(--tx));border-radius:99px;padding:2px 12px;font-size:12px;font-weight:500}
 .tg .m{background:#c9f5e4;color:#0b6b4d}
 .tr{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .hs{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}
 .pc{flex:0 0 76%;min-height:120px;border-radius:26px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;color:#14112e}
-.pc b{font:700 18px/1.3 var(--hd)}.p0{background:#c5bff7}.p1{background:#ffb36b}
+.pc b{font:700 18px/1.3 var(--hd)}.p0{background:var(--lvc,#c5bff7);color:var(--lvt,#14112e)}.p1{background:#ffb36b}
 .pc span{align-self:flex-start;background:#14112e;color:#fff;border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600}
 .les{border:0;background:var(--bg);border-radius:18px}
 .nv{position:fixed;left:12px;right:12px;max-width:380px;margin:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-radius:99px;padding:8px;display:flex;justify-content:space-around;box-shadow:0 10px 34px rgba(20,17,46,.2);z-index:5}
@@ -107,14 +107,19 @@ body{background:radial-gradient(circle at 92% -8%,rgba(197,191,247,.75),transpar
 .pg{height:10px;border-radius:99px;background:rgba(127,120,190,.25);overflow:hidden;margin:8px 0}
 .pg i{display:block;height:100%;background:linear-gradient(90deg,#ff5fd2,#ff9f43);border-radius:99px;transition:width .6s}
 .les{display:flex;align-items:center;gap:10px}
-.ck{flex:none;display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--lv);color:var(--tx);align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.ck{flex:none;display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--lv);color:var(--lvt,var(--tx));align-items:center;justify-content:center;font-size:13px;font-weight:700}
 .ck.y{background:#0f9f78;color:#fff}
 .gb{width:100%;font-size:18px;padding:14px;background:#fff;color:#3c4043;border:2px solid #dadce0;box-shadow:0 3px 0 #dadce0}
 .gb b{font-family:Arial,sans-serif}
-.pdf{margin-left:auto;background:var(--lv);color:var(--tx);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.pdf{margin-left:auto;background:var(--lv);color:var(--lvt,var(--tx));border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
 .cf{position:fixed;top:30vh;width:9px;height:14px;border-radius:2px;z-index:99;pointer-events:none;animation:cf 1.4s ease-out forwards}
 @keyframes cf{to{transform:translate(var(--x),55vh) rotate(var(--r));opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+img.pav{object-fit:cover;display:block}
+.swb{width:54px;height:40px;border-radius:12px;padding:0;position:relative;border:2px solid var(--bd)}
+.swb i{position:absolute;right:4px;bottom:4px;width:18px;height:18px;border-radius:50%}
+input[type=color]{width:70px;height:44px;padding:2px}
+.hdr h2{margin:16px 0 2px;font-size:22px}
 .nv{max-width:440px;padding:6px;gap:0}
 .ni{flex:1;width:auto;height:auto;flex-direction:column;gap:3px;border-radius:20px;padding:7px 2px;font-family:var(--hd)}
 .ni span{font-size:10.5px;font-weight:600;line-height:1.1;white-space:nowrap}
@@ -144,6 +149,7 @@ const img=u=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u||"")?u:"";
 const watchLes=id=>{if(S.wl[id])return;S.wl[id]=1;db.doc("lessons/"+id).onSnapshot(x=>{S.les[id]=x.exists?x.data().list||[]:[];render()},()=>{})};
 
 function render(){
+ try{applyTheme()}catch(_){}
  if(!S.ready){A.innerHTML="";return}
  if(!S.uid){A.innerHTML=loginV();return}
  if(!S.loaded){A.innerHTML="";return}
@@ -172,16 +178,21 @@ const myC=()=>{const m=S.courses.filter(c=>mine().includes(c.id));return m.lengt
 const IC={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/>',all:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',my:'<circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z"/>',prof:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',adm:'<path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>'};
 const waIc=(z=22,c="#25D366")=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="${c}" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
 const waNum=()=>(S.set.wa||"").replace(/\D/g,"");
+const waTo=(n,m)=>`https://wa.me/${n}?text=${encodeURIComponent(m)}`;
 const waBtn=()=>{const n=waNum();return n?`<a class="btn wab" href="https://wa.me/${n}?text=${encodeURIComponent((S.courses.find(x=>x.id===S.cur)||{}).title||"")}" target="_blank" rel="noopener">${waIc(22,"#fff")} ${S.lang==="bn"?"প্রশ্ন থাকলে WhatsApp করুন":"Ask us on WhatsApp"}</a>`:""};
-const nav=()=>{const bn=S.lang==="bn",n=waNum();const I=(a,k,on,lb,x="")=>`<button class="ni${on?" on":""}" data-a="${a}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg><span>${lb}</span>${x}</button>`;return `<nav class="nv">${I("home","home",S.view==="home",bn?"হোম":"Home")}${I("all","all",S.view==="all"||S.view==="course",bn?"কোর্স":"Courses")}${I("my","my",S.view==="my",bn?"আমার শেখা":"Learning")}${n?`<a class="ni" href="https://wa.me/${n}" target="_blank" rel="noopener">${waIc(22)}<span>${bn?"সাপোর্ট":"Support"}</span></a>`:""}${I("prof","prof",S.view==="prof",bn?"প্রোফাইল":"Profile")}${S.admin?I("adm","adm",S.view==="admin",bn?"অ্যাডমিন":"Admin",pend()?`<i class="dot"></i>`:""):""}</nav>`};
+const nav=()=>{const bn=S.lang==="bn",n=waNum();const I=(a,k,on,lb,x="")=>`<button class="ni${on?" on":""}" data-a="${a}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg><span>${lb}</span>${x}</button>`;return `<nav class="nv">${I("home","home",S.view==="home",bn?"হোম":"Home")}${I("all","all",S.view==="all"||S.view==="course",bn?"কোর্স":"Courses")}${I("my","my",S.view==="my",bn?"আমার শেখা":"Learning")}${n?`<a class="ni" href="https://wa.me/${n}" target="_blank" rel="noopener">${waIc(22)}<span>${bn?"সাপোর্ট":"Support"}</span></a>`:""}${I("pv","prof",S.view==="prof",bn?"প্রোফাইল":"Profile")}${S.admin?I("adm","adm",S.view==="admin",bn?"অ্যাডমিন":"Admin",pend()?`<i class="dot"></i>`:""):""}</nav>`};
 const cardH=c=>`<div class="card" data-a="c" data-id="${esc(c.id)}">${img(c.thumb)?`<img class="th" src="${img(c.thumb)}" alt="">`:`<div class="th ph c${S.courses.indexOf(c)%3}">${(w=>esc(w[0].toUpperCase()+w[0].toLowerCase()))(((c.title||"A").trim().split(" ").pop())||"A")}</div>`}<div class="tg"><span>${S.lang==="bn"?"শুরু থেকে":"Beginner"}</span><span class="m">${esc((c.title||"").trim().split(" ").pop())}</span></div><div class="tr"><b>${esc(ti(c))}</b><span class="pr">₹${esc(c.price)}</span></div><div class="mu">${esc((c.desc||"").slice(0,70))}</div>${mine().includes(c.id)?`<span class="ok">✓ ${t("ok")}</span>`:""}</div>`;
+const THEMES=[{n:"Lavender",pr:"#14112e",lv:"#c5bff7",pk:"#ff8ee0"},{n:"Ocean",pr:"#0b3d91",lv:"#b9dcff",pk:"#00b4d8"},{n:"Sunset",pr:"#7a1f3d",lv:"#ffd3b0",pk:"#ff6b35"},{n:"Forest",pr:"#14532d",lv:"#bff0d0",pk:"#f4a261"},{n:"Rose",pr:"#831843",lv:"#fbcfe8",pk:"#f43f5e"},{n:"Royal",pr:"#3b0764",lv:"#e9d5ff",pk:"#facc15"}];
+const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255))/255};
+const applyTheme=()=>{const r=document.documentElement.style,o=S.set||{},st=(k,v)=>v?r.setProperty(k,v):r.removeProperty(k);st("--pr",o.cPr);st("--pt",o.cPr?(lum(o.cPr)>.6?"#14112e":"#fff"):"");st("--lv",o.cLv);st("--lvc",o.cLv);st("--lvt",o.cLv?(lum(o.cLv)>.55?"#14112e":"#fff"):"");st("--pk",o.cPk);st("--pkt",o.cPk?(lum(o.cPk)>.55?"#14112e":"#fff"):"")};
+const hdrH=()=>{const bn=S.lang==="bn",o=S.set,h=(bn?o.hdBn:o.hdEn)||o.hdBn||o.hdEn||"",x=(bn?o.hsBn:o.hsEn)||"";return h?`<div class="hdr"><h2>${esc(h)}</h2>${x?`<p class="mu">${esc(x)}</p>`:""}</div>`:""};
 const allV=()=>{const bn=S.lang==="bn",q=S.q.toLowerCase(),L=S.courses.filter(c=>((c.title||"")+" "+(c.titleBn||"")).toLowerCase().includes(q));return `<h2>${t("home")}</h2><input id="qs" type="search" placeholder="🔍 ${bn?"কোর্স খুঁজুন":"Search courses"}" value="${esc(S.q)}"><div class="grid">${L.map(cardH).join("")||`<p class="mu">${bn?"কোনো কোর্স পাওয়া যায়নি":"No courses found"}</p>`}</div>`};
 const myV=()=>{const bn=S.lang==="bn",L=S.courses.filter(c=>mine().includes(c.id));return `<h2>${bn?"আমার শেখা":"My learning"}</h2>${chips()}`+(L.length?`<div class="grid">${L.map(cardH).join("")}</div>`:`<div class="card"><p>${bn?"আপনি এখনো কোনো কোর্স কেনেননি।":"You have not bought any course yet."}</p><button data-a="all">${bn?"কোর্স দেখুন":"Browse courses"}</button></div>`)};
-const profileV=()=>{const bn=S.lang==="bn",m=me()||{},nm=m.name||"",n=waNum();return `<div class="card" style="text-align:center"><div class="pav">${esc((nm[0]||"?").toUpperCase())}</div><h2 style="margin:8px 0 0">${esc(nm)}</h2><div class="mu">+91 ${esc(m.phone||"")}</div><div class="mu">${esc(auth.currentUser&&auth.currentUser.email||"")}</div></div>${chips()}<div class="card"><b>${bn?"ভাষা":"Language"}</b><div class="row" style="margin-top:8px"><button class="${S.lang==="bn"?"":"s"}" data-a="lb">বাংলা</button><button class="${S.lang==="en"?"":"s"}" data-a="le">English</button></div></div>${n?`<a class="btn wab" href="https://wa.me/${n}" target="_blank" rel="noopener">${waIc(22,"#fff")} ${bn?"WhatsApp-এ সাপোর্ট":"WhatsApp support"}</a>`:""}<p style="text-align:center"><button class="s" data-a="out">${bn?"লগআউট":"Log out"}</button></p>`};
+const profileV=()=>{const bn=S.lang==="bn",m=me()||{},nm=m.name||"",n=waNum();return `<div class="card" style="text-align:center">${auth.currentUser&&auth.currentUser.photoURL?`<img class="pav" src="${esc(auth.currentUser.photoURL)}" referrerpolicy="no-referrer" alt="">`:`<div class="pav">${esc((nm[0]||"?").toUpperCase())}</div>`}<h2 style="margin:8px 0 0">${esc(nm)}</h2><div class="mu">+91 ${esc(m.phone||"")}</div><div class="mu">${esc(auth.currentUser&&auth.currentUser.email||"")}</div></div><div class="card"><b>${bn?"প্রোফাইল এডিট":"Edit profile"}</b><input id="pn" placeholder="${t("name")}" value="${esc(nm)}"><div class="row" style="flex-wrap:nowrap"><b>+91</b><input id="pp" type="tel" inputmode="numeric" maxlength="10" value="${esc(m.phone||"")}"></div><button data-a="ps" style="width:100%;margin-top:8px">${t("save")}</button></div>${chips()}<div class="card"><b>${bn?"ভাষা":"Language"}</b><div class="row" style="margin-top:8px"><button class="${S.lang==="bn"?"":"s"}" data-a="lb">বাংলা</button><button class="${S.lang==="en"?"":"s"}" data-a="le">English</button></div></div>${n?`<a class="btn wab" href="https://wa.me/${n}" target="_blank" rel="noopener">${waIc(22,"#fff")} ${bn?"WhatsApp-এ সাপোর্ট":"WhatsApp support"}</a>`:""}<p style="text-align:center"><button class="s" data-a="out">${bn?"লগআউট":"Log out"}</button></p>`};
 function homeV(){
  const b=S.bn.map(x=>x.img);
  let h=b.length?`<div class="ban" data-a="nb"><img src="${img(b[S.bi%b.length])}" alt=""></div>`:`<div class="ban hero"><div class="ht"><b>${t("hero")}</b><small>${S.lang==="bn"?"রিডিং আর স্পেলিং, ধাপে ধাপে":"Reading and spelling, step by step"}</small><button data-a="go">${S.lang==="bn"?"কোর্স দেখুন":"Start course"}</button></div>${ART}<i class="fl f1">A</i><i class="fl f2">B</i><i class="fl f3">C</i></div>`;
- h+=`${chips()}${myC()}<h2 id="gr">${t("home")}</h2><div class="grid">`+S.courses.map(cardH).join("")+`</div>`;
+ h+=`${hdrH()}${chips()}${myC()}<h2 id="gr">${t("home")}</h2><div class="grid">`+S.courses.map(cardH).join("")+`</div>`;
  return h+`<p class="mu" style="text-align:center"><span data-a="out" style="text-decoration:underline;cursor:pointer">${S.lang==="bn"?"লগআউট":"Log out"}</span></p>`;
 }
 function wa(){const n=(S.set.wa||"").replace(/\D/g,"");return n?"":""}
@@ -190,7 +201,7 @@ function courseV(){
  const has=mine().includes(c.id)||S.admin;if(has)watchLes(c.id);const D=dn()[c.id]||[],T=(S.les[c.id]||[]).length;const rq=(S.reqs.find(r=>r.id===S.uid)||{}).reqs||{};
  let h=`<button class="s" data-a="home">← ${t("back")}</button><div class="card">${img(c.thumb)?`<img class="th" src="${img(c.thumb)}" alt="">`:""}<h2>${esc(ti(c))}</h2><p>${esc(c.desc)}</p>`;
  if(has){h+=`${T?`<div class="pg"><i style="width:${Math.round(D.length/T*100)}%"></i></div><div class="mu">${D.length}/${T}</div>`:""}<div id="pl"></div>`+((S.les[c.id]||[]).map((l,i)=>`<div class="les" data-a="pl" data-i="${i}"><span class="ck${D.includes(i)?" y":""}">${D.includes(i)?"✓":i+1}</span>${esc(l.title)}${l.pdf?`<a class="pdf" href="https://drive.google.com/uc?export=download&id=${encodeURIComponent(l.pdf)}" target="_blank" rel="noopener">📄 PDF</a>`:""}</div>`).join("")||`<p class="mu">${t("free")}</p>`)}
- else if(rq[c.id])h+=`<p class="ok">⏳ ${t("wait")}</p>`;
+ else if(rq[c.id])h+=`<p class="ok">⏳ ${t("wait")}</p>`+(waNum()?`<a class="btn wab" href="${waTo(waNum(),"হ্যালো, আমি "+((me()||{}).name||"")+" ("+((me()||{}).phone||"")+")। আমি \""+c.title+"\" কোর্সের জন্য ₹"+c.price+" পেমেন্ট করেছি। UTR: "+rq[c.id].utr)}" target="_blank" rel="noopener">${waIc(22,"#fff")} ${S.lang==="bn"?"WhatsApp-এ অ্যাডমিনকে জানান":"Notify admin on WhatsApp"}</a>`:"");
  else if(S.paying===c.id)h+=`<h2>${t("pay")} · ₹${esc(c.price)}</h2><p class="mu">${t("scan")}</p><div id="qr" style="background:#fff;padding:10px;width:fit-content;border-radius:10px"></div><input id="nm" placeholder="${t("name")}"><input id="ut" placeholder="${t("utr")}"><button data-a="sub">${t("sub")}</button>`;
  else h+=`<div class="row"><span class="pr">₹${esc(c.price)}</span><button data-a="pay">${t("buy")}</button></div>`;
  return h+`</div>`+waBtn();
@@ -205,7 +216,7 @@ function adminV(){
  if(S.tab==="crs"){h+=`<button data-a="nc">+ ${t("add")}</button>`;
   S.courses.forEach(c=>h+=`<div class="card"><b>${esc(c.title)}</b> · ₹${esc(c.price)} · ${(S.les[c.id]||[]).length} lessons<div class="row" style="margin-top:6px"><button class="s" data-a="ec" data-id="${esc(c.id)}">✎</button><button class="s" data-a="dc" data-id="${esc(c.id)}">${t("del")}</button></div></div>`);
   if(S.edit)h+=editV()}
- if(S.tab==="set"){const s=S.set;h+=`<div class="card"><label>${t("upi")}<input id="s1" value="${esc(s.upi)}"></label><label>${t("payee")}<input id="s2" value="${esc(s.payee)}"></label><label>${t("wa")}<input id="s3" value="${esc(s.wa)}"></label><button data-a="ss">${t("save")}</button></div><div class="card"><label>${t("ban")}<input type="file" accept="image/*" id="bf"></label><div class="row">${S.bn.map((x,i)=>`<div><img src="${img(x.img)}" style="width:90px;border-radius:8px" alt=""><br><button class="s" data-a="db" data-i="${i}">✕</button></div>`).join("")}</div></div>`}
+ if(S.tab==="set"){const s=S.set;h+=`<div class="card"><label>${t("upi")}<input id="s1" value="${esc(s.upi)}"></label><label>${t("payee")}<input id="s2" value="${esc(s.payee)}"></label><label>${t("wa")}<input id="s3" value="${esc(s.wa)}"></label><button data-a="ss">${t("save")}</button></div><div class="card"><b>${S.lang==="bn"?"ব্যানারের নিচের হেডার":"Header below banner"}</b><input id="h1" placeholder="Header (বাংলা)" value="${esc(s.hdBn)}"><input id="h2" placeholder="Header (English)" value="${esc(s.hdEn)}"><input id="h3" placeholder="Sub text (বাংলা)" value="${esc(s.hsBn)}"><input id="h4" placeholder="Sub text (English)" value="${esc(s.hsEn)}"><button data-a="sh">${t("save")}</button></div><div class="card"><b>🎨 ${S.lang==="bn"?"অ্যাপের রং":"App colors"}</b><div class="row" style="margin:8px 0">${THEMES.map((x,i)=>`<button class="swb" data-a="th" data-i="${i}" style="background:${x.lv}" aria-label="${x.n}"><i style="background:${x.pr}"></i></button>`).join("")}</div><div class="row"><label>Primary<br><input type="color" id="c1" value="${s.cPr||"#14112e"}"></label><label>Accent<br><input type="color" id="c2" value="${s.cLv||"#c5bff7"}"></label><label>Highlight<br><input type="color" id="c3" value="${s.cPk||"#ff8ee0"}"></label></div><div class="row" style="margin-top:8px"><button data-a="sc2">${t("save")}</button><button class="s" data-a="rc">Reset</button></div></div><div class="card"><label>${t("ban")}<input type="file" accept="image/*" id="bf"></label><div class="row">${S.bn.map((x,i)=>`<div><img src="${img(x.img)}" style="width:90px;border-radius:8px" alt=""><br><button class="s" data-a="db" data-i="${i}">✕</button></div>`).join("")}</div></div>`}
  return h}
 function editV(){const c=S.edit;return `<div class="card" id="ed"><h2>${t("add")}</h2><input id="e1" placeholder="${t("title")}" value="${esc(c.title)}"><input id="e2" placeholder="${t("titleb")}" value="${esc(c.titleBn)}"><textarea id="e3" rows="3" placeholder="${t("desc")}">${esc(c.desc)}</textarea><input id="e4" type="number" placeholder="${t("price")}" value="${esc(c.price)}">${img(c.thumb)?`<img class="th" src="${img(c.thumb)}" style="max-width:220px" alt=""><button class="s sm" data-a="rt">✕ ${t("del")}</button>`:""}<label>${t("thumb")}<input type="file" accept="image/*" id="ef"></label>${(c.lessons||[]).map((l,i)=>`<div class="lr"><input id="lt${i}" value="${esc(l.title)}"><span class="mu">${l.yt?"▶":""}${l.pdf?"📄":""}</span><button class="s sm" data-a="lu" data-i="${i}">↑</button><button class="s sm" data-a="ld" data-i="${i}">↓</button><button class="s sm" data-a="lx" data-i="${i}">✕</button></div>`).join("")}<input id="e5" placeholder="${t("lt")}"><input id="e6" placeholder="YouTube link (unlisted)"><input id="e7" placeholder="PDF link (Google Drive, optional)"><button class="s" data-a="al">+ ${t("lesson")}</button><div id="msg" class="mu"></div><button data-a="sc" style="width:100%;margin-top:12px">✓ ${t("save")}</button></div><div style="height:120px"></div>`}
 const val=id=>(document.getElementById(id)||{}).value||"";
@@ -227,17 +238,22 @@ A.addEventListener("click",async e=>{if(e.target.closest("a.pdf"))return;const b
  else if(a==="dn"){const m=dn(),k=S.cur,i=+b.dataset.i;m[k]=[...new Set([...(m[k]||[]),i])];try{localStorage.setItem("lc_d_"+S.uid,JSON.stringify(m))}catch(_){}boom()}
  else if(a==="lu"||a==="ld"||a==="lx"){snapEdit();const Ls=S.edit.lessons,i=+b.dataset.i;if(a==="lx")Ls.splice(i,1);else{const j=a==="lu"?i-1:i+1;if(j>=0&&j<Ls.length)[Ls[i],Ls[j]]=[Ls[j],Ls[i]]}}
  else if(a==="rt"){snapEdit();S.edit.thumb=""}
+ else if(a==="ps"){const bn=S.lang==="bn",n=val("pn").trim(),p=val("pp").replace(/\D/g,"");if(n.length<2||p.length!==10)return alert(bn?"নাম আর ১০ সংখ্যার মোবাইল নম্বর দিন":"Enter your name and a 10-digit mobile number");await db.doc("requests/"+S.uid).set({name:n,phone:p,reqs:(me()||{}).reqs||{}});alert(bn?"সেভ হয়েছে ✓":"Saved ✓");return}
+ else if(a==="sh"){S.set={...S.set,hdBn:val("h1").trim(),hdEn:val("h2").trim(),hsBn:val("h3").trim(),hsEn:val("h4").trim()};await db.doc("settings/main").set(S.set);alert(S.lang==="bn"?"সেভ হয়েছে ✓":"Saved ✓");return}
+ else if(a==="th"){const x=THEMES[+b.dataset.i];S.set={...S.set,cPr:x.pr,cLv:x.lv,cPk:x.pk};await db.doc("settings/main").set(S.set)}
+ else if(a==="sc2"){S.set={...S.set,cPr:val("c1"),cLv:val("c2"),cPk:val("c3")};await db.doc("settings/main").set(S.set);alert(S.lang==="bn"?"সেভ হয়েছে ✓":"Saved ✓")}
+ else if(a==="rc"){const {cPr,cLv,cPk,...r}=S.set;S.set=r;await db.doc("settings/main").set(S.set)}
  else if(a==="lb")S.lang="bn";
  else if(a==="le")S.lang="en";
- else if(a==="all"||a==="my"||a==="prof"){S.view=a;S.paying=null}
+ else if(a==="all"||a==="my"||a==="pv"){S.view=a==="pv"?"prof":a;S.paying=null}
  else if(a==="al"){snapEdit();const m=val("e6").match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/),q=val("e7").match(/(?:\/d\/|id=)([\w-]{20,})/);if(!m&&!q)return alert("YouTube / PDF link?");S.edit.lessons=[...(S.edit.lessons||[]),{title:val("e5")||"Lesson "+((S.edit.lessons||[]).length+1),yt:m?m[1]:"",pdf:q?q[1]:""}]}
  else if(a==="adm")S.view="admin";else if(a==="go"){S.view="home";render();const g=document.getElementById("gr");if(g)g.scrollIntoView({behavior:"smooth"});return}else if(a==="home"){S.view="home";S.paying=null;S.edit=null}
  else if(a==="c"){S.view="course";S.cur=id;S.paying=null}else if(a==="pay")S.paying=S.cur;
  else if(a==="nb"){S.bi++}
  else if(a==="pl"){const l=(S.les[S.cur]||[])[+b.dataset.i];if(!l||!/^[\w-]{11}$/.test(l.yt||""))return;document.getElementById("pl").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${l.yt}?rel=0" allowfullscreen allow="fullscreen" style="width:100%;aspect-ratio:16/9;border:0;border-radius:18px"></iframe><button data-a="dn" data-i="${b.dataset.i}" style="margin:8px 0">✓ ${S.lang==="bn"?"সম্পন্ন করলাম +10 XP":"Mark done +10 XP"}</button>`;return}
- else if(a==="sub"){const u=val("ut").trim(),n=val("nm").trim();if(!u||!n)return alert("Name & UTR");const old=(S.reqs.find(r=>r.id===S.uid)||{}).reqs||{};await db.doc("requests/"+S.uid).set({name:n,phone:(me()||{}).phone||"",reqs:{...old,[S.cur]:{utr:u,ts:Date.now()}}});S.paying=null;return}
+ else if(a==="sub"){const u=val("ut").trim(),n=val("nm").trim();if(!u||!n)return alert("Name & UTR");const old=(S.reqs.find(r=>r.id===S.uid)||{}).reqs||{};await db.doc("requests/"+S.uid).set({name:n,phone:(me()||{}).phone||"",reqs:{...old,[S.cur]:{utr:u,ts:Date.now()}}});S.paying=null;{const c=S.courses.find(x=>x.id===S.cur)||{},w=waNum();if(w)window.open(waTo(w,"হ্যালো, আমি "+n+" ("+((me()||{}).phone||"")+")। আমি \""+(c.title||"")+"\" কোর্সের জন্য ₹"+(c.price||"")+" পেমেন্ট করেছি। UTR: "+u),"_blank")}render();return}
  else if(a==="tab"){S.tab=id;S.edit=null}
- else if(a==="ap"){const u=b.dataset.u,g=S.allGr[u]||[];await db.doc("grants/"+u).set({ids:[...g,id]});return}
+ else if(a==="ap"){const u=b.dataset.u,g=S.allGr[u]||[],r=S.allReq.find(x=>x.id===u)||{},c=S.courses.find(x=>x.id===id)||{};if(r.phone)window.open(waTo("91"+r.phone,"হ্যালো "+(r.name||"")+"! আপনার \""+(c.title||"")+"\" কোর্সের পেমেন্ট নিশ্চিত হয়েছে ✅ কোর্স আনলক হয়ে গেছে। Last Chance অ্যাপ খুলে শেখা শুরু করুন।"),"_blank");await db.doc("grants/"+u).set({ids:[...g,id]});return}
  else if(a==="rj"){const u=b.dataset.u,r=S.allReq.find(x=>x.id===u),n={...r.reqs};delete n[id];await db.doc("requests/"+u).set({name:r.name,phone:r.phone||"",reqs:n});return}
  else if(a==="nc")S.scr=1,S.edit={id:"c"+Date.now(),title:"",titleBn:"",desc:"",price:"",lessons:[]};
  else if(a==="ec")S.scr=1,S.edit={...S.courses.find(x=>x.id===id),lessons:(S.les[id]||[]).map(l=>({...l}))};
