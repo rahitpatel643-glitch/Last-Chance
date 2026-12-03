@@ -115,6 +115,15 @@ body{background:radial-gradient(circle at 92% -8%,rgba(197,191,247,.75),transpar
 .cf{position:fixed;top:30vh;width:9px;height:14px;border-radius:2px;z-index:99;pointer-events:none;animation:cf 1.4s ease-out forwards}
 @keyframes cf{to{transform:translate(var(--x),55vh) rotate(var(--r));opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.nv{max-width:440px;padding:6px;gap:0}
+.ni{flex:1;width:auto;height:auto;flex-direction:column;gap:3px;border-radius:20px;padding:7px 2px;font-family:var(--hd)}
+.ni span{font-size:10.5px;font-weight:600;line-height:1.1;white-space:nowrap}
+.ni .dot{top:3px;right:calc(50% - 20px)}
+.pav{width:78px;height:78px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#c5bff7,#ff8ee0);color:#14112e;font:800 34px/78px var(--hd)}
+.wab{display:flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#fff;margin:12px 0;border-radius:99px;padding:13px}
+.lr{display:flex;gap:6px;align-items:center;margin:6px 0}.lr input{margin:0;flex:1}
+.sm{padding:4px 10px;font-size:13px}
+input[type=search]{border-radius:99px;padding:11px 16px;margin-bottom:12px}
 </style></head><body><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -127,7 +136,7 @@ const fdb={doc:p=>({onSnapshot:(n,e)=>onSnapshot(fdoc(fs,p),x=>n(wrap(x)),e||con
 const L={en:{home:"Courses",buy:"Buy now",open:"Start learning",pay:"Pay with UPI",scan:"Scan QR with any UPI app, then enter your UTR / transaction ID",utr:"UTR / Transaction ID",sub:"I have paid",wait:"Payment submitted. Waiting for admin approval.",help:"WhatsApp support",admin:"Admin",back:"Back",name:"Your name",ok:"Unlocked",login:"Please open this app signed in to use it.",free:"No lessons yet",ord:"Orders",crs:"Courses",set:"Settings",appr:"Approve",rej:"Reject",save:"Save",add:"Add course",title:"Title (English)",titleb:"Title (Bangla)",desc:"Description",price:"Price (₹)",thumb:"Thumbnail",lesson:"Add lesson video",lt:"Lesson title",upi:"UPI ID",payee:"Payee name",wa:"WhatsApp number (with country code, e.g. 919876543210)",ban:"Add banner image",del:"Delete",none:"No pending orders",hero:"Learn English from Zero"},
 bn:{home:"কোর্স",buy:"কিনুন",open:"শেখা শুরু করুন",pay:"UPI দিয়ে পেমেন্ট",scan:"যেকোনো UPI অ্যাপে QR স্ক্যান করুন, তারপর UTR / ট্রানজেকশন আইডি দিন",utr:"UTR / ট্রানজেকশন আইডি",sub:"আমি পেমেন্ট করেছি",wait:"পেমেন্ট জমা হয়েছে। অ্যাডমিনের অনুমোদনের অপেক্ষায়।",help:"হোয়াটসঅ্যাপ সাপোর্ট",admin:"অ্যাডমিন",back:"পিছনে",name:"আপনার নাম",ok:"আনলক হয়েছে",login:"অ্যাপটি সাইন-ইন করে খুলুন।",free:"এখনো লেসন নেই",ord:"অর্ডার",crs:"কোর্স",set:"সেটিংস",appr:"অনুমোদন",rej:"বাতিল",save:"সেভ",add:"কোর্স যোগ",title:"টাইটেল (ইংরেজি)",titleb:"টাইটেল (বাংলা)",desc:"ডিসক্রিপশন",price:"দাম (₹)",thumb:"থাম্বনেইল",lesson:"লেসন ভিডিও যোগ",lt:"লেসনের নাম",upi:"UPI আইডি",payee:"প্রাপকের নাম",wa:"হোয়াটসঅ্যাপ নম্বর (কান্ট্রি কোড সহ, যেমন 919876543210)",ban:"ব্যানার ছবি যোগ",del:"মুছুন",none:"কোনো পেন্ডিং অর্ডার নেই",hero:"একদম শূন্য থেকে ইংরেজি শিখুন"}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const S={lang:"bn",uid:null,admin:false,set:{},courses:[],grants:{},reqs:[],allReq:[],allGr:{},view:"home",cur:null,tab:"ord",bi:0,les:{},wl:{},ph:"",pn:""};
+const S={lang:"bn",uid:null,admin:false,set:{},courses:[],grants:{},reqs:[],allReq:[],allGr:{},view:"home",cur:null,tab:"ord",bi:0,les:{},bn:[],q:"",wl:{},ph:"",pn:""};
 let db=fdb,A=document.getElementById("app");
 const t=k=>L[S.lang][k]; const ti=c=>S.lang==="bn"&&c.titleBn?c.titleBn:c.title;
 const mine=()=>S.grants[S.uid]||[];
@@ -142,9 +151,10 @@ function render(){
  if(location.hash==="#claim"&&S.ownerLoaded&&!S.owner){A.innerHTML=claimV();return}
  if(!(me()||{}).phone){A.innerHTML=profV();return}
  let h=`<header><div><span class="brand">Last Chance</span><h1>${S.lang==="bn"?"হ্যালো":"Hello"}, ${esc(((me()||{}).name||"").split(" ")[0])}!</h1></div><div class="row"><button class="av" data-a="lang">${S.lang==="bn"?"EN":"বাং"}${S.admin&&pend()?'<i class="dot"></i>':""}</button>${false?`<button class="s" data-a="adm">${t("admin")}${pend()?` <span class="bdg">${pend()}</span>`:""}</button>`:""}</div></header>`;
- if(S.view==="admin")h+=adminV();else if(S.view==="course")h+=courseV();else h+=homeV();
+ if(S.view==="admin")h+=adminV();else if(S.view==="course")h+=courseV();else if(S.view==="all")h+=allV();else if(S.view==="my")h+=myV();else if(S.view==="prof")h+=profileV();else h+=homeV();
  A.innerHTML=h+nav();
  if(S.view==="course")qr();
+ if(S.scr){S.scr=0;const e=document.getElementById("ed");if(e)e.scrollIntoView({behavior:"smooth"})}
 }
 const pend=()=>S.allReq.flatMap(r=>Object.keys(r.reqs||{}).filter(c=>!((S.allGr[r.id]||[]).includes(c)))).length;
 const ART=`<svg viewBox="0 0 160 120" aria-hidden="true"><path d="M22 8l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#ff8ee0"/><circle cx="138" cy="26" r="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="79" cy="26" r="9" fill="currentColor"/><circle cx="79" cy="46" r="17" fill="currentColor"/><g fill="#ff8ee0" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M20 56l58 20v38L20 94z"/><path d="M138 56L80 76v38l58-20z"/></g></svg>`;
@@ -159,11 +169,19 @@ const stat=()=>{try{const k="lc_s_"+S.uid,t0=new Date().toDateString(),y=new Dat
 const chips=()=>`<div class="chips"><span>🔥 ${stat()} ${S.lang==="bn"?"দিনের স্ট্রিক":"day streak"}</span><span>⭐ ${xp()} XP</span></div>`;
 const boom=()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;for(let i=0;i<40;i++){const e=document.createElement("i");e.className="cf";e.style.cssText=`left:${50+(Math.random()-.5)*30}vw;background:hsl(${Math.random()*360} 90% 60%);--x:${(Math.random()-.5)*80}vw;--r:${Math.random()*720}deg;animation-delay:${Math.random()*.2}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}};
 const myC=()=>{const m=S.courses.filter(c=>mine().includes(c.id));return m.length?`<h2>${S.lang==="bn"?"আমার কোর্স":"My courses"}</h2><div class="hs">`+m.map((c,i)=>{watchLes(c.id);const T=(S.les[c.id]||[]).length,P=T?Math.round(((dn()[c.id]||[]).length/T)*100):0;return `<div class="pc p${i%2}" data-a="c" data-id="${esc(c.id)}"><b>${esc(ti(c))}</b><div class="pg"><i style="width:${P}%"></i></div><span>${t("open")} · ${P}%</span></div>`}).join("")+`</div>`:""};
-const nav=()=>{const I=(a,p,on,x="")=>`<button class="ni${on?" on":""}" data-a="${a}" aria-label="${a}"><svg viewBox="0 0 24 24" width="22" height="22"><path d="${p}" fill="currentColor"/></svg>${x}</button>`;const n=(S.set.wa||"").replace(/\D/g,"");return `<nav class="nv">${I("home","M3 11l9-8 9 8v10h-6v-6H9v6H3z",S.view==="home")}${I("go","M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z",S.view==="course")}${n?`<a class="ni" href="https://wa.me/${n}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 4h16v12H9l-5 4z" fill="currentColor"/></svg></a>`:""}${S.admin?I("adm","M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z",S.view==="admin",pend()?`<i class="dot"></i>`:""):""}</nav>`};
+const IC={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/>',all:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',my:'<circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z"/>',prof:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',adm:'<path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>'};
+const waIc=(z=22,c="#25D366")=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="${c}" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
+const waNum=()=>(S.set.wa||"").replace(/\D/g,"");
+const waBtn=()=>{const n=waNum();return n?`<a class="btn wab" href="https://wa.me/${n}?text=${encodeURIComponent((S.courses.find(x=>x.id===S.cur)||{}).title||"")}" target="_blank" rel="noopener">${waIc(22,"#fff")} ${S.lang==="bn"?"প্রশ্ন থাকলে WhatsApp করুন":"Ask us on WhatsApp"}</a>`:""};
+const nav=()=>{const bn=S.lang==="bn",n=waNum();const I=(a,k,on,lb,x="")=>`<button class="ni${on?" on":""}" data-a="${a}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg><span>${lb}</span>${x}</button>`;return `<nav class="nv">${I("home","home",S.view==="home",bn?"হোম":"Home")}${I("all","all",S.view==="all"||S.view==="course",bn?"কোর্স":"Courses")}${I("my","my",S.view==="my",bn?"আমার শেখা":"Learning")}${n?`<a class="ni" href="https://wa.me/${n}" target="_blank" rel="noopener">${waIc(22)}<span>${bn?"সাপোর্ট":"Support"}</span></a>`:""}${I("prof","prof",S.view==="prof",bn?"প্রোফাইল":"Profile")}${S.admin?I("adm","adm",S.view==="admin",bn?"অ্যাডমিন":"Admin",pend()?`<i class="dot"></i>`:""):""}</nav>`};
+const cardH=c=>`<div class="card" data-a="c" data-id="${esc(c.id)}">${img(c.thumb)?`<img class="th" src="${img(c.thumb)}" alt="">`:`<div class="th ph c${S.courses.indexOf(c)%3}">${(w=>esc(w[0].toUpperCase()+w[0].toLowerCase()))(((c.title||"A").trim().split(" ").pop())||"A")}</div>`}<div class="tg"><span>${S.lang==="bn"?"শুরু থেকে":"Beginner"}</span><span class="m">${esc((c.title||"").trim().split(" ").pop())}</span></div><div class="tr"><b>${esc(ti(c))}</b><span class="pr">₹${esc(c.price)}</span></div><div class="mu">${esc((c.desc||"").slice(0,70))}</div>${mine().includes(c.id)?`<span class="ok">✓ ${t("ok")}</span>`:""}</div>`;
+const allV=()=>{const bn=S.lang==="bn",q=S.q.toLowerCase(),L=S.courses.filter(c=>((c.title||"")+" "+(c.titleBn||"")).toLowerCase().includes(q));return `<h2>${t("home")}</h2><input id="qs" type="search" placeholder="🔍 ${bn?"কোর্স খুঁজুন":"Search courses"}" value="${esc(S.q)}"><div class="grid">${L.map(cardH).join("")||`<p class="mu">${bn?"কোনো কোর্স পাওয়া যায়নি":"No courses found"}</p>`}</div>`};
+const myV=()=>{const bn=S.lang==="bn",L=S.courses.filter(c=>mine().includes(c.id));return `<h2>${bn?"আমার শেখা":"My learning"}</h2>${chips()}`+(L.length?`<div class="grid">${L.map(cardH).join("")}</div>`:`<div class="card"><p>${bn?"আপনি এখনো কোনো কোর্স কেনেননি।":"You have not bought any course yet."}</p><button data-a="all">${bn?"কোর্স দেখুন":"Browse courses"}</button></div>`)};
+const profileV=()=>{const bn=S.lang==="bn",m=me()||{},nm=m.name||"",n=waNum();return `<div class="card" style="text-align:center"><div class="pav">${esc((nm[0]||"?").toUpperCase())}</div><h2 style="margin:8px 0 0">${esc(nm)}</h2><div class="mu">+91 ${esc(m.phone||"")}</div><div class="mu">${esc(auth.currentUser&&auth.currentUser.email||"")}</div></div>${chips()}<div class="card"><b>${bn?"ভাষা":"Language"}</b><div class="row" style="margin-top:8px"><button class="${S.lang==="bn"?"":"s"}" data-a="lb">বাংলা</button><button class="${S.lang==="en"?"":"s"}" data-a="le">English</button></div></div>${n?`<a class="btn wab" href="https://wa.me/${n}" target="_blank" rel="noopener">${waIc(22,"#fff")} ${bn?"WhatsApp-এ সাপোর্ট":"WhatsApp support"}</a>`:""}<p style="text-align:center"><button class="s" data-a="out">${bn?"লগআউট":"Log out"}</button></p>`};
 function homeV(){
- const b=S.set.banners||[];
+ const b=S.bn.map(x=>x.img);
  let h=b.length?`<div class="ban" data-a="nb"><img src="${img(b[S.bi%b.length])}" alt=""></div>`:`<div class="ban hero"><div class="ht"><b>${t("hero")}</b><small>${S.lang==="bn"?"রিডিং আর স্পেলিং, ধাপে ধাপে":"Reading and spelling, step by step"}</small><button data-a="go">${S.lang==="bn"?"কোর্স দেখুন":"Start course"}</button></div>${ART}<i class="fl f1">A</i><i class="fl f2">B</i><i class="fl f3">C</i></div>`;
- h+=`${chips()}${myC()}<h2 id="gr">${t("home")}</h2><div class="grid">`+S.courses.map(c=>`<div class="card" data-a="c" data-id="${esc(c.id)}">${img(c.thumb)?`<img class="th" src="${img(c.thumb)}" alt="">`:`<div class="th ph c${S.courses.indexOf(c)%3}">${(w=>esc(w[0].toUpperCase()+w[0].toLowerCase()))(((c.title||"A").trim().split(" ").pop())||"A")}</div>`}<div class="tg"><span>${S.lang==="bn"?"শুরু থেকে":"Beginner"}</span><span class="m">${esc((c.title||"").trim().split(" ").pop())}</span></div><div class="tr"><b>${esc(ti(c))}</b><span class="pr">₹${esc(c.price)}</span></div><div class="mu">${esc((c.desc||"").slice(0,70))}</div>${mine().includes(c.id)?`<span class="ok">✓ ${t("ok")}</span>`:""}</div>`).join("")+`</div>`;
+ h+=`${chips()}${myC()}<h2 id="gr">${t("home")}</h2><div class="grid">`+S.courses.map(cardH).join("")+`</div>`;
  return h+`<p class="mu" style="text-align:center"><span data-a="out" style="text-decoration:underline;cursor:pointer">${S.lang==="bn"?"লগআউট":"Log out"}</span></p>`;
 }
 function wa(){const n=(S.set.wa||"").replace(/\D/g,"");return n?"":""}
@@ -175,7 +193,7 @@ function courseV(){
  else if(rq[c.id])h+=`<p class="ok">⏳ ${t("wait")}</p>`;
  else if(S.paying===c.id)h+=`<h2>${t("pay")} · ₹${esc(c.price)}</h2><p class="mu">${t("scan")}</p><div id="qr" style="background:#fff;padding:10px;width:fit-content;border-radius:10px"></div><input id="nm" placeholder="${t("name")}"><input id="ut" placeholder="${t("utr")}"><button data-a="sub">${t("sub")}</button>`;
  else h+=`<div class="row"><span class="pr">₹${esc(c.price)}</span><button data-a="pay">${t("buy")}</button></div>`;
- return h+`</div>`+wa();
+ return h+`</div>`+waBtn();
 }
 function qr(){const e=document.getElementById("qr"),c=S.courses.find(x=>x.id===S.cur);if(!e||!c||!window.QRCode)return;
  new QRCode(e,{text:`upi://pay?pa=${encodeURIComponent(S.set.upi||"")}&pn=${encodeURIComponent(S.set.payee||"")}&am=${encodeURIComponent(c.price)}&cu=INR&tn=${encodeURIComponent(c.title)}`,width:180,height:180})}
@@ -187,14 +205,15 @@ function adminV(){
  if(S.tab==="crs"){h+=`<button data-a="nc">+ ${t("add")}</button>`;
   S.courses.forEach(c=>h+=`<div class="card"><b>${esc(c.title)}</b> · ₹${esc(c.price)} · ${(S.les[c.id]||[]).length} lessons<div class="row" style="margin-top:6px"><button class="s" data-a="ec" data-id="${esc(c.id)}">✎</button><button class="s" data-a="dc" data-id="${esc(c.id)}">${t("del")}</button></div></div>`);
   if(S.edit)h+=editV()}
- if(S.tab==="set"){const s=S.set;h+=`<div class="card"><label>${t("upi")}<input id="s1" value="${esc(s.upi)}"></label><label>${t("payee")}<input id="s2" value="${esc(s.payee)}"></label><label>${t("wa")}<input id="s3" value="${esc(s.wa)}"></label><button data-a="ss">${t("save")}</button></div><div class="card"><label>${t("ban")}<input type="file" accept="image/*" id="bf"></label><div class="row">${(s.banners||[]).map((u,i)=>`<div><img src="${img(u)}" style="width:90px;border-radius:8px" alt=""><br><button class="s" data-a="db" data-i="${i}">✕</button></div>`).join("")}</div></div>`}
+ if(S.tab==="set"){const s=S.set;h+=`<div class="card"><label>${t("upi")}<input id="s1" value="${esc(s.upi)}"></label><label>${t("payee")}<input id="s2" value="${esc(s.payee)}"></label><label>${t("wa")}<input id="s3" value="${esc(s.wa)}"></label><button data-a="ss">${t("save")}</button></div><div class="card"><label>${t("ban")}<input type="file" accept="image/*" id="bf"></label><div class="row">${S.bn.map((x,i)=>`<div><img src="${img(x.img)}" style="width:90px;border-radius:8px" alt=""><br><button class="s" data-a="db" data-i="${i}">✕</button></div>`).join("")}</div></div>`}
  return h}
-function editV(){const c=S.edit;return `<div class="card"><h2>${t("add")}</h2><input id="e1" placeholder="${t("title")}" value="${esc(c.title)}"><input id="e2" placeholder="${t("titleb")}" value="${esc(c.titleBn)}"><textarea id="e3" rows="3" placeholder="${t("desc")}">${esc(c.desc)}</textarea><input id="e4" type="number" placeholder="${t("price")}" value="${esc(c.price)}"><label>${t("thumb")}<input type="file" accept="image/*" id="ef"></label><div class="mu">${(c.lessons||[]).map(l=>(l.yt?"▶ ":"")+(l.pdf?"📄 ":"")+esc(l.title)).join("<br>")}</div><input id="e5" placeholder="${t("lt")}"><input id="e6" placeholder="YouTube link (unlisted)"><input id="e7" placeholder="PDF link (Google Drive, optional)"><button class="s" data-a="al">+ ${t("lesson")}</button><div id="msg" class="mu"></div><button data-a="sc" style="width:100%;margin-top:12px">✓ ${t("save")}</button></div><div style="height:120px"></div>`}
+function editV(){const c=S.edit;return `<div class="card" id="ed"><h2>${t("add")}</h2><input id="e1" placeholder="${t("title")}" value="${esc(c.title)}"><input id="e2" placeholder="${t("titleb")}" value="${esc(c.titleBn)}"><textarea id="e3" rows="3" placeholder="${t("desc")}">${esc(c.desc)}</textarea><input id="e4" type="number" placeholder="${t("price")}" value="${esc(c.price)}">${img(c.thumb)?`<img class="th" src="${img(c.thumb)}" style="max-width:220px" alt=""><button class="s sm" data-a="rt">✕ ${t("del")}</button>`:""}<label>${t("thumb")}<input type="file" accept="image/*" id="ef"></label>${(c.lessons||[]).map((l,i)=>`<div class="lr"><input id="lt${i}" value="${esc(l.title)}"><span class="mu">${l.yt?"▶":""}${l.pdf?"📄":""}</span><button class="s sm" data-a="lu" data-i="${i}">↑</button><button class="s sm" data-a="ld" data-i="${i}">↓</button><button class="s sm" data-a="lx" data-i="${i}">✕</button></div>`).join("")}<input id="e5" placeholder="${t("lt")}"><input id="e6" placeholder="YouTube link (unlisted)"><input id="e7" placeholder="PDF link (Google Drive, optional)"><button class="s" data-a="al">+ ${t("lesson")}</button><div id="msg" class="mu"></div><button data-a="sc" style="width:100%;margin-top:12px">✓ ${t("save")}</button></div><div style="height:120px"></div>`}
 const val=id=>(document.getElementById(id)||{}).value||"";
-function up(f){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,800/i.width),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.6))};i.onerror=no;i.src=URL.createObjectURL(f)})}
-function snapEdit(){const c=S.edit;c.title=val("e1");c.titleBn=val("e2");c.desc=val("e3");c.price=val("e4")}
+function up(f,mw=900,q=.8){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{let w=Math.min(1,mw/i.width),qq=q,u;for(let n=0;n<6;n++){const c=document.createElement("canvas");c.width=Math.round(i.width*w);c.height=Math.round(i.height*w);const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(i,0,0,c.width,c.height);u=c.toDataURL("image/jpeg",qq);if(u.length<880000)break;qq-=.1;w*=.85}ok(u)};i.onerror=no;i.src=URL.createObjectURL(f)})}
+function snapEdit(){const c=S.edit;c.title=val("e1");c.titleBn=val("e2");c.desc=val("e3");c.price=val("e4");(c.lessons||[]).forEach((l,i)=>{const e=document.getElementById("lt"+i);if(e)l.title=e.value})}
+A.addEventListener("input",e=>{if(e.target.id!=="qs")return;S.q=e.target.value;const c=e.target.selectionStart;render();const n=document.getElementById("qs");if(n){n.focus();n.setSelectionRange(c,c)}});
 A.addEventListener("change",async e=>{try{const i=e.target.id,f=e.target.files&&e.target.files[0];if(!f)return;const m=document.getElementById("msg");if(m)m.textContent="Uploading…";
- if(i==="bf"){S.set.banners=[...(S.set.banners||[]),await up(f)];await db.doc("settings/main").set(S.set)}
+ if(i==="bf"){await db.doc("banners/b"+Date.now()).set({img:await up(f,1280,.85),ts:Date.now()})}
  if(i==="ef"){snapEdit();S.edit.thumb=await up(f);render()}
 }catch(x){alert(x.message||"Upload failed")}});
 A.addEventListener("click",async e=>{if(e.target.closest("a.pdf"))return;const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;
@@ -206,6 +225,11 @@ A.addEventListener("click",async e=>{if(e.target.closest("a.pdf"))return;const b
  else if(a==="prof"){const bn=S.lang==="bn",n=val("ln").trim(),p=val("lp").replace(/\D/g,"");if(n.length<2||p.length!==10)return alert(bn?"নাম আর ১০ সংখ্যার মোবাইল নম্বর দিন":"Enter your name and a 10-digit mobile number");await db.doc("requests/"+S.uid).set({name:n,phone:p,reqs:(me()||{}).reqs||{}})}
  else if(a==="claim"){await db.doc("meta/owner").set({uid:S.uid});location.hash="";location.reload();return}
  else if(a==="dn"){const m=dn(),k=S.cur,i=+b.dataset.i;m[k]=[...new Set([...(m[k]||[]),i])];try{localStorage.setItem("lc_d_"+S.uid,JSON.stringify(m))}catch(_){}boom()}
+ else if(a==="lu"||a==="ld"||a==="lx"){snapEdit();const Ls=S.edit.lessons,i=+b.dataset.i;if(a==="lx")Ls.splice(i,1);else{const j=a==="lu"?i-1:i+1;if(j>=0&&j<Ls.length)[Ls[i],Ls[j]]=[Ls[j],Ls[i]]}}
+ else if(a==="rt"){snapEdit();S.edit.thumb=""}
+ else if(a==="lb")S.lang="bn";
+ else if(a==="le")S.lang="en";
+ else if(a==="all"||a==="my"||a==="prof"){S.view=a;S.paying=null}
  else if(a==="al"){snapEdit();const m=val("e6").match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/),q=val("e7").match(/(?:\/d\/|id=)([\w-]{20,})/);if(!m&&!q)return alert("YouTube / PDF link?");S.edit.lessons=[...(S.edit.lessons||[]),{title:val("e5")||"Lesson "+((S.edit.lessons||[]).length+1),yt:m?m[1]:"",pdf:q?q[1]:""}]}
  else if(a==="adm")S.view="admin";else if(a==="go"){S.view="home";render();const g=document.getElementById("gr");if(g)g.scrollIntoView({behavior:"smooth"});return}else if(a==="home"){S.view="home";S.paying=null;S.edit=null}
  else if(a==="c"){S.view="course";S.cur=id;S.paying=null}else if(a==="pay")S.paying=S.cur;
@@ -215,17 +239,18 @@ A.addEventListener("click",async e=>{if(e.target.closest("a.pdf"))return;const b
  else if(a==="tab"){S.tab=id;S.edit=null}
  else if(a==="ap"){const u=b.dataset.u,g=S.allGr[u]||[];await db.doc("grants/"+u).set({ids:[...g,id]});return}
  else if(a==="rj"){const u=b.dataset.u,r=S.allReq.find(x=>x.id===u),n={...r.reqs};delete n[id];await db.doc("requests/"+u).set({name:r.name,phone:r.phone||"",reqs:n});return}
- else if(a==="nc")S.edit={id:"c"+Date.now(),title:"",titleBn:"",desc:"",price:"",lessons:[]};
- else if(a==="ec")S.edit={...S.courses.find(x=>x.id===id),lessons:[...(S.les[id]||[])]};
+ else if(a==="nc")S.scr=1,S.edit={id:"c"+Date.now(),title:"",titleBn:"",desc:"",price:"",lessons:[]};
+ else if(a==="ec")S.scr=1,S.edit={...S.courses.find(x=>x.id===id),lessons:(S.les[id]||[]).map(l=>({...l}))};
  else if(a==="dc"){await db.doc("courses/"+id).delete();await db.doc("lessons/"+id).delete();return}
  else if(a==="sc"){snapEdit();{const m=val("e6").match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/),q=val("e7").match(/(?:\/d\/|id=)([\w-]{20,})/);if(val("e6").trim()||val("e7").trim()){if(!m&&!q)return alert(S.lang==="bn"?"লিংকটা ঠিক নয়। YouTube বা Google Drive লিংক দিন":"That link is not valid");S.edit.lessons=[...(S.edit.lessons||[]),{title:val("e5")||"Lesson "+((S.edit.lessons||[]).length+1),yt:m?m[1]:"",pdf:q?q[1]:""}]}}const {id:cid,lessons,...d}=S.edit;await db.doc("courses/"+cid).set(d);await db.doc("lessons/"+cid).set({list:lessons||[]});S.edit=null;alert(S.lang==="bn"?"সেভ হয়েছে ✓":"Saved ✓")}
  else if(a==="ss"){S.set={...S.set,upi:val("s1"),payee:val("s2"),wa:val("s3")};await db.doc("settings/main").set(S.set);return}
- else if(a==="db"){S.set.banners.splice(+b.dataset.i,1);await db.doc("settings/main").set(S.set);return}
+ else if(a==="db"){await db.doc("banners/"+S.bn[+b.dataset.i].id).delete();return}
  }catch(x){alert(x.message||"Error")}render()});
 onAuthStateChanged(auth,u=>{S.ready=1;if(!u){render();return}
  S.uid=u.uid;let st=0;
  const mk=()=>{if(!me()&&!S.mk){S.mk=1;db.doc("requests/"+S.uid).set({name:u.displayName||"Student",phone:"",reqs:{}})}};
  db.doc("settings/main").onSnapshot(x=>{S.set={upi:"suvojeetsingha7@okicici",payee:"Suvojeet Singha",wa:"917319142946",...(x.exists?x.data():{})};render()});
+ db.collection("banners").onSnapshot(y=>{S.bn=y.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.ts||0)-(b.ts||0));render()});
  db.collection("courses").onSnapshot(x=>{S.courses=x.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));render()});
  db.doc("grants/"+S.uid).onSnapshot(x=>{S.grants[S.uid]=x.exists?x.data().ids||[]:[];render()});
  db.doc("meta/owner").onSnapshot(x=>{S.owner=x.exists?x.data().uid:null;S.ownerLoaded=1;S.admin=S.owner===S.uid;
@@ -236,6 +261,6 @@ onAuthStateChanged(auth,u=>{S.ready=1;if(!u){render();return}
     db.collection("lessons").onSnapshot(y=>{y.docs.forEach(d=>S.les[d.id]=d.data().list||[]);render()});
    }else db.doc("requests/"+S.uid).onSnapshot(y=>{S.reqs=y.exists?[{id:S.uid,...y.data()}]:[];S.loaded=1;mk();render()});
   }render()});
- setInterval(()=>{if(S.view==="home"&&(S.set.banners||[]).length>1){S.bi++;render()}},5000);
+ setInterval(()=>{if(S.view==="home"&&S.bn.length>1){S.bi++;render()}},5000);
  render()});
 </script></body></html>
