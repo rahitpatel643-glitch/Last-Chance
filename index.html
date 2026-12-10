@@ -462,6 +462,11 @@ button{transition:transform .28s cubic-bezier(.22,.8,.25,1),background-color .28
 .card,.kc,.rrw,.cc,.nv{contain:none!important;will-change:auto!important}
 .ni{transition:background-color .2s ease,color .2s ease!important}
 button{transition:background-color .2s ease,color .2s ease,transform .15s ease!important}
+
+/* v41: same bottom-sheet motion for pages and popups (transform only) */
+@keyframes sheetUp{from{transform:translate3d(0,40px,0)}to{transform:translate3d(0,0,0)}}
+.md .mb{animation:sheetUp .32s cubic-bezier(.22,.8,.25,1) both}
+.md{animation:none}
 </style></head><body><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -499,7 +504,7 @@ function render(){
  A.innerHTML=h+((S.view==="learn"||S.view==="pay")?"":nav())+(S.wmShow&&!S.admin&&!isAnon()?welcomeH():"")+sbH()+(S.authPop&&isAnon()?loginV()+(S.pol?polH():""):"")+wapvH()+cropH();
  if(S.view==="pay")qr();
  if(S.crop)cropDraw();
- if(S.anim){S.anim=0;try{A.animate([{transform:"translate3d(12px,0,0)"},{transform:"translate3d(0,0,0)"}],{duration:240,easing:"ease-out"})}catch(_){}}
+ if(S.anim){S.anim=0;try{A.animate([{transform:"translate3d(0,34px,0)"},{transform:"translate3d(0,0,0)"}],{duration:300,easing:"cubic-bezier(.22,.8,.25,1)"})}catch(_){}}
  if(S.wmv&&S.view==="admin"&&S.tab==="wa"){for(const k in S.wmv){const e=document.getElementById(k);if(e&&e.value!==S.wmv[k])e.value=S.wmv[k]}}
  if(S.scr){S.scr=0;const e=document.getElementById("ed");if(e)e.scrollIntoView({behavior:"smooth"})}
 }
