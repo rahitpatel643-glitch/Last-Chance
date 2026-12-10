@@ -487,6 +487,12 @@ img{image-rendering:auto}
 @keyframes bob{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-3px,0) rotate(-3deg)}}
 .hero,.dh2{background-image:linear-gradient(120deg,rgba(255,255,255,.12),transparent 40%)}
 @media (prefers-reduced-motion:reduce){.brand::after,.dh b,.lg2{animation:none!important}}
+
+/* v48: light theme canvas + soft light shadows */
+html[data-theme="light"],html[data-theme="light"] body{background-color:#eef6f9!important}
+[data-theme="light"] .atab,[data-theme="light"] .card,[data-theme="light"] .kc,[data-theme="light"] .rrw,[data-theme="light"] .cc,[data-theme="light"] .hb,[data-theme="light"] .bk,[data-theme="light"] .hb2,[data-theme="light"] .alg2,[data-theme="light"] .abk2,[data-theme="light"] .os,[data-theme="light"] .qrc,[data-theme="light"] .sc,[data-theme="light"] .faq,[data-theme="light"] .ld{box-shadow:0 6px 16px rgba(20,60,80,.07)!important}
+[data-theme="light"] .nv{box-shadow:0 8px 22px rgba(20,60,80,.1)!important}
+[data-theme="light"] .atab.on,[data-theme="light"] .ni.on{box-shadow:0 6px 14px rgba(255,190,0,.3)!important}
 </style></head><body><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
