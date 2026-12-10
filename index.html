@@ -544,7 +544,10 @@ const IMGC={};const img=u=>{if(!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.tes
 const watchLes=id=>{if(S.wl[id])return;S.wl[id]=1;db.doc("lessons/"+id).onSnapshot(x=>{S.les[id]=x.exists?norm(x.data()):[];render()},()=>{})};
 
 function render(){if(S._raf)return;S._raf=requestAnimationFrame(()=>{S._raf=0;renderNow()})}
-function renderNow(){
+function renderNow(){try{renderInner()}catch(e){showErr(e)}}
+function showErr(e){try{const A2=document.getElementById("app");if(A2)A2.innerHTML=`<div class="card" style="margin-top:24px"><b>অ্যাপে একটা সমস্যা হয়েছে</b><p class="mu">পেজটা রিফ্রেশ করুন। আবার হলে এই লেখাটা স্ক্রিনশট দিন।</p><pre style="white-space:pre-wrap;font-size:12px;color:#ffb4b4">${String(e&&e.message||e).replace(/[<>&]/g,"")}</pre><button onclick="location.href=location.pathname+'?v=53'">রিফ্রেশ</button></div>`}catch(_){}}
+window.addEventListener("error",ev=>{if(!document.querySelector(".card b")||!/এর সমস্যা/.test(document.getElementById("app")?document.getElementById("app").innerHTML:""))showErr(ev.error||{message:ev.message})});
+function renderInner(){
  try{applyTheme()}catch(_){}
  if(!S.ready){A.innerHTML="";return}
  if(!S.uid){A.innerHTML=S.anonFail?loginV()+(S.pol?polH():""):"";return}
