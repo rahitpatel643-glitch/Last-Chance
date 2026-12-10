@@ -488,7 +488,8 @@ const mine=()=>S.grants[S.uid]||[];
 const img=u=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u||"")?u:"";
 const watchLes=id=>{if(S.wl[id])return;S.wl[id]=1;db.doc("lessons/"+id).onSnapshot(x=>{S.les[id]=x.exists?norm(x.data()):[];render()},()=>{})};
 
-function render(){
+function render(){if(S._raf)return;S._raf=requestAnimationFrame(()=>{S._raf=0;renderNow()})}
+function renderNow(){
  try{applyTheme()}catch(_){}
  if(!S.ready){A.innerHTML="";return}
  if(!S.uid){A.innerHTML=S.anonFail?loginV()+(S.pol?polH():""):"";return}
