@@ -425,6 +425,23 @@ button,.btn,.si{transition:transform .15s ease,background-color .15s ease!import
 .spc span:nth-child(1){animation-delay:1.1s}.spc span:nth-child(2){animation-delay:2.7s}.spc span:nth-child(3){animation-delay:4.3s}.spc span:nth-child(4){animation-delay:5.9s}
 .spw{font:800 22px var(--hd);opacity:0;animation:up .9s 7.5s both;margin-top:2px}
 @keyframes capShow{0%{opacity:0;transform:translateY(10px)}14%{opacity:1;transform:none}86%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+
+/* v35: spacing, red highlight, eye position, logout animation */
+.card,.rrw,.ck2,.cc,.kc{margin-bottom:14px}
+.row{gap:10px}
+.lr{margin:10px 0}
+.brand{background:#ff4757!important;color:#fff!important;box-shadow:0 6px 16px rgba(255,71,87,.35)!important}
+.dh2,.atab.on,.abt,.cta,.upib,.bk2{box-shadow:0 10px 24px rgba(255,71,87,.3)!important}
+.eye{position:absolute!important;right:8px!important;top:50%!important;transform:translateY(-50%)!important;width:40px!important;height:40px!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important;color:var(--mu)!important;z-index:2}
+.eye:active{transform:translateY(-50%) scale(.9)!important;background:rgba(255,255,255,.08)!important}
+.fi input[type=password]{padding-right:52px!important}
+#bye{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#0f6f86,#041018 75%);animation:byeIn .4s ease both}
+@keyframes byeIn{from{opacity:0}to{opacity:1}}
+.byb{text-align:center;color:#fff;padding:24px}
+.byp{width:min(60vw,220px);aspect-ratio:1/1;margin:0 auto;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.45);box-shadow:0 20px 50px rgba(0,0,0,.5);animation:spPop .8s cubic-bezier(.2,.9,.3,1.15) both}
+.byp img{width:100%;height:100%;object-fit:cover;display:block}
+.byt{font:800 22px var(--hd);margin-top:18px;animation:up .8s .3s both}
+.bys{opacity:.8;margin-top:6px;letter-spacing:1px;animation:up .8s .45s both}
 </style></head><body><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -679,7 +696,7 @@ document.addEventListener("click",async e=>{if(e.target.closest("a.pdf"))return;
  else if((a==="pay"||a==="bn"||a==="sub")&&needV()){alert(S.lang==="bn"?"আগে ইমেইল ভেরিফাই করুন (ইনবক্স বা স্প্যাম দেখুন)":"Please verify your email first (check inbox or spam)");return}
  else if(a==="lang")S.lang=S.lang==="bn"?"en":"bn";
  else if(a==="lt")S.lt=id;
- else if(a==="out"){try{sessionStorage.removeItem("lc_w")}catch(_){}await signOut(auth);location.reload();return}
+ else if(a==="out"){try{sessionStorage.removeItem("lc_w")}catch(_){}const bye=document.createElement("div");bye.id="bye";bye.innerHTML='<div class="byb"><div class="byp"><img src="intro.jpg" alt=""></div><div class="byt">ধন্যবাদ! আবার দেখা হবে</div><div class="bys">STUDY BEETLE</div></div>';document.body.appendChild(bye);setTimeout(async()=>{try{await signOut(auth)}catch(_){}location.reload()},1900);return}
  else if(a==="sb"){S.sb=S.sb?0:1;const d=document.querySelector(".dr"),o=document.querySelector(".ov");if(d)d.classList.toggle("on",!!S.sb);if(o)o.classList.toggle("on",!!S.sb);return}
  else if(a==="nt")S.view="notes";
  else if(a==="so")S.view="social";
