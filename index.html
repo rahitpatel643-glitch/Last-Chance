@@ -457,18 +457,11 @@ button{transition:transform .28s cubic-bezier(.22,.8,.25,1),background-color .28
 .pg i{transition:width .9s cubic-bezier(.22,.8,.25,1)!important}
 #app.enter>*{animation:fadeIn .4s cubic-bezier(.22,.8,.25,1) both!important}
 
-/* v39: transform-only motion (no brightness change), smooth slide + popup */
+/* v40: calm, GPU-only page slide. Removed heavy overrides. */
 #app.enter>*{animation:none!important}
-@keyframes mbIn{from{transform:translate3d(0,22px,0) scale(.96)}to{transform:translate3d(0,0,0) scale(1)}}
-@keyframes spIn{from{transform:translate3d(0,0,0) scale(.97)}to{transform:translate3d(0,0,0) scale(1)}}
-.md{animation:spIn .25s ease-out both!important}
-.md .mb,.mb{animation:mbIn .32s cubic-bezier(.22,.8,.25,1) both!important}
-.card,.rrw,.cc,.kc,.nv,.mb{contain:content;will-change:transform}
-.ov,.dr,.nv{transform:translate3d(0,0,0)}
-.ni,button,.si{-webkit-tap-highlight-color:transparent;transition:transform .22s cubic-bezier(.22,.8,.25,1),background-color .22s ease,color .22s ease!important}
-.ni.on{transition:background-color .3s ease,color .3s ease!important}
-.pg i{transition:width .7s cubic-bezier(.22,.8,.25,1)!important}
-.bs .bt{transition:transform .5s cubic-bezier(.22,.8,.25,1)!important}
+.card,.kc,.rrw,.cc,.nv{contain:none!important;will-change:auto!important}
+.ni{transition:background-color .2s ease,color .2s ease!important}
+button{transition:background-color .2s ease,color .2s ease,transform .15s ease!important}
 </style></head><body><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -506,7 +499,7 @@ function render(){
  A.innerHTML=h+((S.view==="learn"||S.view==="pay")?"":nav())+(S.wmShow&&!S.admin&&!isAnon()?welcomeH():"")+sbH()+(S.authPop&&isAnon()?loginV()+(S.pol?polH():""):"")+wapvH()+cropH();
  if(S.view==="pay")qr();
  if(S.crop)cropDraw();
- if(S.anim){S.anim=0;try{A.animate([{transform:"translate3d(16px,0,0)"},{transform:"translate3d(0,0,0)"}],{duration:300,easing:"cubic-bezier(.22,.8,.25,1)"})}catch(_){}}
+ if(S.anim){S.anim=0;try{A.animate([{transform:"translate3d(12px,0,0)"},{transform:"translate3d(0,0,0)"}],{duration:240,easing:"ease-out"})}catch(_){}}
  if(S.wmv&&S.view==="admin"&&S.tab==="wa"){for(const k in S.wmv){const e=document.getElementById(k);if(e&&e.value!==S.wmv[k])e.value=S.wmv[k]}}
  if(S.scr){S.scr=0;const e=document.getElementById("ed");if(e)e.scrollIntoView({behavior:"smooth"})}
 }
