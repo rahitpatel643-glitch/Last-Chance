@@ -430,8 +430,8 @@ button,.btn,.si{transition:transform .15s ease,background-color .15s ease!import
 .card,.rrw,.ck2,.cc,.kc{margin-bottom:14px}
 .row{gap:10px}
 .lr{margin:10px 0}
-.brand{background:#ff4757!important;color:#fff!important;box-shadow:0 6px 16px rgba(255,71,87,.35)!important}
-.dh2,.atab.on,.abt,.cta,.upib,.bk2{box-shadow:0 10px 24px rgba(255,71,87,.3)!important}
+.brand{background:#ff4757!important;color:#fff!important;box-shadow:0 6px 16px rgba(15,111,134,.38)!important}
+.dh2,.atab.on,.abt,.cta,.upib,.bk2{box-shadow:0 10px 24px rgba(15,111,134,.38)!important}
 .eye{position:absolute!important;right:8px!important;top:50%!important;transform:translateY(-50%)!important;width:40px!important;height:40px!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important;color:var(--mu)!important;z-index:2}
 .eye:active{transform:translateY(-50%) scale(.9)!important;background:rgba(255,255,255,.08)!important}
 .fi input[type=password]{padding-right:52px!important}
@@ -487,6 +487,17 @@ img{image-rendering:auto}
 @keyframes bob{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-3px,0) rotate(-3deg)}}
 .hero,.dh2{background-image:linear-gradient(120deg,rgba(255,255,255,.12),transparent 40%)}
 @media (prefers-reduced-motion:reduce){.brand::after,.dh b,.lg2{animation:none!important}}
+
+/* v46: teal brand theme everywhere, no red shadows */
+:root{--pr:#1aa7c9;--pt:#ffffff;--pk:#27c4d8}
+[data-theme="light"]{--pr:#0f8aa3;--pt:#ffffff}
+.atab.on,.ni.on,.dr .si.on,.dr .si.inst,.abt,.cta,.upib,.btn-main{background:linear-gradient(120deg,#0f6f86,#27c4d8)!important;color:#ffffff!important;box-shadow:0 8px 22px rgba(15,111,134,.35)!important}
+.dh2{background:linear-gradient(135deg,#0f6f86,#1aa7c9)!important;color:#ffffff!important;box-shadow:0 10px 28px rgba(15,111,134,.3)!important}
+.dh2 .mu2,.dh2 .big{color:#ffffff!important}.pill{background:rgba(255,255,255,.2)!important;color:#fff!important}
+.dhs path{stroke:#ffffff!important}.dhs circle:last-of-type{fill:#7fe3f0!important}
+.kc .ki,.ra{background:linear-gradient(120deg,#0f6f86,#27c4d8)!important;color:#fff!important}
+.brand{box-shadow:0 6px 18px rgba(15,111,134,.4)!important}
+.ni .dot,.bdg,.nb,.nb2,.nb2 i{background:#ef4444}
 </style></head><body><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
