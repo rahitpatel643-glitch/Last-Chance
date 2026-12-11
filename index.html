@@ -645,6 +645,12 @@ html[data-theme="light"],html[data-theme="light"] body{background-color:#eef6f9!
 .hdr .hcr{margin:0 0 4px}
 .hdr p.sub2{margin:4px 0 0;color:var(--sc,#c9dcea);background:linear-gradient(100deg,var(--sc,#c9dcea) 0%,var(--sc,#c9dcea) 42%,rgba(255,255,255,.95) 50%,var(--sc,#c9dcea) 58%,var(--sc,#c9dcea) 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:tshine 4.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.hdr p.sub2{animation:none;-webkit-text-fill-color:var(--sc,#c9dcea)}}
+
+/* v79: smaller crawling heading with proper spacing */
+.hdr{margin:14px 0 0}
+.hdr .hcr{margin:4px 0 8px;padding:2px 0}
+.hdr .hct span{font:700 19px/1.3 var(--hd);padding-right:40px;letter-spacing:.2px}
+.hdr p.sub2{font-size:15px;margin-top:2px}
 </style></head><body><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
