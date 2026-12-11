@@ -567,6 +567,13 @@ html[data-theme="light"],html[data-theme="light"] body{background-color:#eef6f9!
 .bd{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:3}
 .bd i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.4);transition:all .4s cubic-bezier(.22,.8,.25,1)}
 .bd i.on{width:24px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.6)}
+
+/* v66: banner fits the image (no empty frame), slider kept */
+.bs{aspect-ratio:16/7!important;max-height:none!important;border-radius:26px!important;box-shadow:0 14px 34px rgba(0,0,0,.3)!important;background:transparent!important}
+.sbg{display:none!important}
+.sl img{object-fit:cover!important;object-position:center!important}
+.bd{bottom:10px!important}
+.ba{width:36px!important;height:36px!important;font-size:20px!important}
 </style></head><body><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
