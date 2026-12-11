@@ -522,6 +522,15 @@ html[data-theme="light"],html[data-theme="light"] body{background-color:#eef6f9!
 .chips .xpc svg path{fill:#3a2a00}
 .chips .xpc .xb{background:rgba(58,42,0,.2)}
 .chips .xpc .xb u{background:#3a2a00}
+
+/* v57: dashboard hero back to warm colour, readable admin tabs, no black cards */
+.dh2{background:linear-gradient(135deg,#ffc83d,#ff8a3d)!important;color:#3a1d00!important;box-shadow:0 10px 26px rgba(255,138,61,.28)!important}
+.dh2 .mu2,.dh2 .big{color:#3a1d00!important}
+.dh2 .pill{background:rgba(255,255,255,.55)!important;color:#3a1d00!important}
+.dhs path{stroke:#3a1d00!important}.dhs circle:last-of-type{fill:#3a1d00!important}
+.atab{color:#d7eef5!important}.atab svg{stroke:currentColor}
+.atab.on{color:#3a1d00!important}
+.kc{background:rgba(255,255,255,.07)!important}
 </style></head><body><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -608,7 +617,7 @@ const applyTheme=()=>{const r=document.documentElement.style,o=S.set||{},st=(k,v
 const hdrH=()=>{const bn=S.lang==="bn",o=S.set,h=(bn?o.hdBn:o.hdEn)||o.hdBn||o.hdEn||"",x=(bn?o.hsBn:o.hsEn)||"";return h?`<div class="hdr"><h2>${esc(h)}</h2>${x?`<p class="mu">${esc(x)}</p>`:""}</div>`:""};
 const ordOf=x=>x.ord??x.ts??0;
 const norm=x=>x&&x.ch?x.ch:(x&&x.list?[{id:"c0",t:"Lessons",ls:x.list.map((l,i)=>({id:"l"+i,t:l.title||"",yt:l.yt||"",pdf:l.pdf||"",d:"",du:"",fr:false}))}]:[]);
-const nL=id=>(S.out[id]||S.les[id]||[]).reduce((a,k)=>a+k.ls.length,0);
+const nL=id=>{const seen=new Set();(S.out[id]||S.les[id]||[]).forEach(k=>k.ls.forEach(l=>seen.add(l.yt||l.id)));return seen.size};
 const idsOf=id=>(S.out[id]||S.les[id]||[]).flatMap(k=>k.ls.map(l=>l.id));
 const pgOf=id=>{const f=idsOf(id),d=((S.prog[id]||{}).done||[]).filter(x=>f.includes(x)).length;return f.length?Math.round(d/f.length*100):0};
 const saveProg=()=>db.doc("progress/"+S.uid).set(S.prog);
@@ -897,7 +906,7 @@ document.addEventListener("click",async e=>{if(e.target.closest("a.pdf"))return;
  else if(a==="nc")S.scr=1,S.edit={at:Date.now(),id:"c"+Date.now(),title:"",titleBn:"",desc:"",price:"",ch:[]};
  else if(a==="ec")S.scr=1,S.edit={...S.courses.find(x=>x.id===id),ch:JSON.parse(JSON.stringify(S.les[id]||[]))};
  else if(a==="dc"){await db.doc("courses/"+id).delete();await db.doc("lessons/"+id).delete();await db.doc("outline/"+id).delete();return}
- else if(a==="sc"){snapEdit();const e=S.edit,cid=e.id;if(!(e.title||"").trim())return alert(S.lang==="bn"?"কোর্সের নাম দিন":"Enter the course title");const {id:_i,ch,lessons,...d}=e;await db.doc("courses/"+cid).set(d);await db.doc("lessons/"+cid).set({ch});await db.doc("outline/"+cid).set({ch:ch.map(k=>({id:k.id,t:k.t,ls:k.ls.map(l=>({id:l.id,t:l.t,du:l.du,fr:!!l.fr,...(l.fr?{yt:l.yt,pdf:l.pdf,d:l.d}:{})}))}))});if(e.ann&&!e.annDone){const c0={...e,id:cid};for(const r of S.allReq){if(r.id===S.uid||!r.phone)continue;await qAdmin(r.id,r,c0,"ann_"+cid+"_"+r.id,"announce",{course_price:c0.free?"0":eff(c0)||""})}await db.doc("courses/"+cid).set({...d,annDone:true})}S.edit=null;alert(S.lang==="bn"?"সেভ হয়েছে ✓":"Saved ✓")}
+ else if(a==="sc"){snapEdit();const e=S.edit,cid=e.id;{const seen=new Set();(e.ch||[]).forEach(k=>{k.ls=k.ls.filter(l=>{const key=l.yt||l.id;if(seen.has(key))return false;seen.add(key);return true})})}if(!(e.title||"").trim())return alert(S.lang==="bn"?"কোর্সের নাম দিন":"Enter the course title");const {id:_i,ch,lessons,...d}=e;await db.doc("courses/"+cid).set(d);await db.doc("lessons/"+cid).set({ch});await db.doc("outline/"+cid).set({ch:ch.map(k=>({id:k.id,t:k.t,ls:k.ls.map(l=>({id:l.id,t:l.t,du:l.du,fr:!!l.fr,...(l.fr?{yt:l.yt,pdf:l.pdf,d:l.d}:{})}))}))});if(e.ann&&!e.annDone){const c0={...e,id:cid};for(const r of S.allReq){if(r.id===S.uid||!r.phone)continue;await qAdmin(r.id,r,c0,"ann_"+cid+"_"+r.id,"announce",{course_price:c0.free?"0":eff(c0)||""})}await db.doc("courses/"+cid).set({...d,annDone:true})}S.edit=null;alert(S.lang==="bn"?"সেভ হয়েছে ✓":"Saved ✓")}
  else if(a==="ss"){S.set={...S.set,upi:val("s1"),payee:val("s2"),wa:val("s3"),appName:val("s4").trim(),mail:val("s5").trim(),ver:val("s6").trim(),vapid:val("s10").trim(),ytKey:val("s11").trim(),pdfDl:document.getElementById("s8").checked,wm:document.getElementById("s9").checked};await db.doc("settings/main").set(S.set);return}
  else if(a==="db"){await db.doc("banners/"+S.bn[+b.dataset.i].id).delete();return}
  }catch(x){alert(x.message||"Error")}render()});
