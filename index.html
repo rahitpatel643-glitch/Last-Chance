@@ -552,6 +552,21 @@ html[data-theme="light"],html[data-theme="light"] body{background-color:#eef6f9!
 .plv{background:rgba(255,255,255,.22);border-radius:99px;padding:5px 11px;font:700 12px var(--hd);color:#fff;white-space:nowrap}
 .pbar{position:absolute;left:16px;right:16px;bottom:9px;height:5px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
 .pbar u{display:block;height:100%;background:#fff;border-radius:99px;transition:width .6s cubic-bezier(.22,.8,.25,1)}
+
+/* v65: square premium banner */
+.bs{aspect-ratio:1/1;width:100%;max-height:74vh;border-radius:34px;overflow:hidden;position:relative;background:#06121c;box-shadow:0 26px 54px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.14)}
+.bt{height:100%;display:flex}
+.sl{min-width:100%;height:100%;position:relative;overflow:hidden}
+.sl>a,.sl>i{position:absolute;inset:0;display:block}
+.sbg{position:absolute;inset:-24px;background-size:cover;background-position:center;filter:blur(24px) saturate(1.25) brightness(.62);transform:scale(1.08)}
+.sl img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block}
+.sl a img{z-index:1}
+.bs .ban{height:100%;aspect-ratio:auto;border-radius:0;margin:0}
+.ba{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(8,18,28,.5)!important;color:#fff!important;font-size:24px;z-index:3;box-shadow:0 6px 16px rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.2)}
+.ba.l{left:12px}.ba.r{right:12px}
+.bd{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:3}
+.bd i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.4);transition:all .4s cubic-bezier(.22,.8,.25,1)}
+.bd i.on{width:24px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.6)}
 </style></head><body><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -649,7 +664,7 @@ const CAT=["linear-gradient(135deg,color-mix(in srgb,var(--mc) 60%,transparent),
 const flatOf=c=>((own(c)||S.admin)?(S.les[c.id]||[]):(S.out[c.id]||[])).flatMap(k=>k.ls);
 const setLast=()=>{const p=S.prog[S.cur]=S.prog[S.cur]||{done:[]};if(p.last!==S.lv){p.last=S.lv;p.ts=Date.now();saveProg().catch(()=>{})}};
 const slide=i=>{const n=S.bn.filter(x=>!x.off).length||1;S.bi=(i%n+n)%n;const t=document.querySelector(".bt");if(t)t.style.transform=`translateX(-${S.bi*100}%)`;document.querySelectorAll(".bd i").forEach((d,k)=>d.classList.toggle("on",k===S.bi))};
-const bannerH=()=>{const bl=S.bn.filter(x=>!x.off),bn=S.lang==="bn";const sl=bl.length?bl.map(x=>{const im=`<img src="${img(x.img)}" alt="">`;return `<div class="sl">${/^https?:\/\//.test(x.link||"")?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${im}</a>`:im}</div>`}).join(""):`<div class="sl"><div class="ban hero"><div class="ht"><b>${t("hero")}</b><small>${bn?"রিডিং আর স্পেলিং, ধাপে ধাপে":"Reading and spelling, step by step"}</small><button data-a="go">${bn?"কোর্স দেখুন":"Start course"}</button></div>${ART}<i class="fl f1">A</i><i class="fl f2">B</i><i class="fl f3">C</i></div></div>`;const n=Math.max(bl.length,1);if(S.bi>=n)S.bi=0;return `<div class="bs"><div class="bt" style="transform:translateX(-${S.bi*100}%)">${sl}</div>${n>1?`<button class="ba l" data-a="bp" aria-label="prev">‹</button><button class="ba r" data-a="bx" aria-label="next">›</button><div class="bd">${Array.from({length:n},(_,k)=>`<i class="${k===S.bi?"on":""}"></i>`).join("")}</div>`:""}</div>`};
+const bannerH=()=>{const bl=S.bn.filter(x=>!x.off),bn=S.lang==="bn";const sl=bl.length?bl.map(x=>{const u=img(x.img);const im=`<i class="sbg" style="background-image:url('${u}')"></i><img src="${u}" alt="">`;return `<div class="sl">${/^https?:\/\//.test(x.link||"")?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${im}</a>`:im}</div>`}).join(""):`<div class="sl"><div class="ban hero"><div class="ht"><b>${t("hero")}</b><small>${bn?"রিডিং আর স্পেলিং, ধাপে ধাপে":"Reading and spelling, step by step"}</small><button data-a="go">${bn?"কোর্স দেখুন":"Start course"}</button></div>${ART}<i class="fl f1">A</i><i class="fl f2">B</i><i class="fl f3">C</i></div></div>`;const n=Math.max(bl.length,1);if(S.bi>=n)S.bi=0;return `<div class="bs"><div class="bt" style="transform:translateX(-${S.bi*100}%)">${sl}</div>${n>1?`<button class="ba l" data-a="bp" aria-label="prev">‹</button><button class="ba r" data-a="bx" aria-label="next">›</button><div class="bd">${Array.from({length:n},(_,k)=>`<i class="${k===S.bi?"on":""}"></i>`).join("")}</div>`:""}</div>`};
 const CICON=n=>{n=n.toLowerCase();return/pronun|উচ্চার|speak/.test(n)?"🗣️":/spell|বানান/.test(n)?"✍️":/read|পড়|রিডিং/.test(n)?"📖":/gramm|ব্যাকরণ/.test(n)?"📝":"📚"};
 const catKey=c=>{const k=(c.cat||"").trim();if(k&&k.length<=30&&!/[\n\r]/.test(k))return k;const t=((c.title||"")+" "+(c.titleBn||"")).toLowerCase();return /pronun|উচ্চার/.test(t)?"Pronunciation":/spell|বানান/.test(t)?"Spelling":/read|পড়|রিডিং/.test(t)?"Reading":/gramm|ব্যাকরণ/.test(t)?"Grammar":""};
 const catH=()=>{const m={},f={};S.courses.forEach(c=>{const k=catKey(c);if(!k)return;m[k]=(m[k]||0)+1;f[k]=f[k]||[];(c.feat||"").split("\n").map(x=>x.trim()).filter(x=>x&&x.length<=24).forEach(x=>{if(f[k].length<3&&!f[k].includes(x))f[k].push(x)})});const k=Object.keys(m);if(!k.length)return"";return `<h2>${S.lang==="bn"?"ক্যাটাগরি":"Categories"}</h2><div class="cats">${k.map((x,i)=>`<div class="cat" data-a="cf" data-id="${esc(x)}" style="background:${CAT[i%4]}"><span class="ci">${CICON(x)}</span><b>${esc(x)}</b><div class="cf">${f[x].map(t=>`<i>✓ ${esc(t)}</i>`).join("")}</div><span class="cn">${m[x]} ${S.lang==="bn"?"কোর্স":"courses"} →</span></div>`).join("")}</div>`};
