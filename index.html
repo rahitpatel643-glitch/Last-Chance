@@ -651,6 +651,12 @@ html[data-theme="light"],html[data-theme="light"] body{background-color:#eef6f9!
 .hdr .hcr{margin:4px 0 8px;padding:2px 0}
 .hdr .hct span{font:700 19px/1.3 var(--hd);padding-right:40px;letter-spacing:.2px}
 .hdr p.sub2{font-size:15px;margin-top:2px}
+
+/* v80: heading colour works; line effect under the subheading */
+.hdr .hct span{color:var(--hc,#ffffff)!important}
+.hdr p.sub2{position:relative;display:inline-block;padding-bottom:10px}
+.hdr p.sub2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;border-radius:3px;background:linear-gradient(90deg,transparent,var(--lc,#27c4d8),#fff,var(--lc,#27c4d8),transparent);background-size:200% 100%;animation:lsw 2.8s linear infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.hdr p.sub2::after{animation:none}}
 </style></head><body><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -735,7 +741,7 @@ const nav=()=>{const bn=S.lang==="bn",n=waNum();const I=(a,k,on,lb,x="")=>`<butt
 const THEMES=[{n:"Teal + Red",pr:"#ff4757",lv:"#0f6f86",pk:"#ff4757"},{n:"Navy + Orange",pr:"#ff8a3d",lv:"#1d3f8f",pk:"#ff8a3d"},{n:"Green + Gold",pr:"#f5b301",lv:"#157a4f",pk:"#f5b301"},{n:"Purple + Pink",pr:"#ff4f9a",lv:"#5b3fc4",pk:"#ff4f9a"},{n:"Slate + Cyan",pr:"#22c5d8",lv:"#3a4a63",pk:"#22c5d8"}];
 const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255))/255};
 const applyTheme=()=>{const r=document.documentElement.style,o=S.set||{},st=(k,v)=>v?r.setProperty(k,v):r.removeProperty(k);st("--pr",o.cPr);st("--pt",o.cPr?(lum(o.cPr)>.6?"#14112e":"#fff"):"");st("--lv",o.cLv);st("--mc",o.cLv);st("--lvc",o.cLv);st("--lvt",o.cLv?(lum(o.cLv)>.55?"#14112e":"#fff"):"");st("--pk",o.cPk);st("--pkt",o.cPk?(lum(o.cPk)>.55?"#14112e":"#fff"):"")};
-const hdrH=()=>{const bn=S.lang==="bn",o=S.set,h=(bn?o.hdBn:o.hdEn)||o.hdBn||o.hdEn||"",x=(bn?o.hsBn:o.hsEn)||"";const hc=esc(o.hC||"#ffffff");return h?`<div class="hdr">${S.set.hFx?`<div class="crawl hcr" aria-label="${esc(h)}"><div class="ct hct"><span>${esc(h)}</span><span aria-hidden="true">${esc(h)}</span></div></div>`:`<h2 style="--hc:${hc};color:var(--hc)">${esc(h)}</h2>`}${x?`<p class="sub2">${esc(x)}</p>`:""}</div>`:""};
+const hdrH=()=>{const bn=S.lang==="bn",o=S.set,h=(bn?o.hdBn:o.hdEn)||o.hdBn||o.hdEn||"",x=(bn?o.hsBn:o.hsEn)||"";const hc=esc(o.hC||"#ffffff");return h?`<div class="hdr">${S.set.hFx?`<div class="crawl hcr" style="--hc:${hc}" aria-label="${esc(h)}"><div class="ct hct"><span>${esc(h)}</span><span aria-hidden="true">${esc(h)}</span></div></div>`:`<h2 style="--hc:${hc};color:var(--hc)">${esc(h)}</h2>`}${x?`<p class="sub2">${esc(x)}</p>`:""}</div>`:""};
 const ordOf=x=>x.ord??x.ts??0;
 const norm=x=>x&&x.ch?x.ch:(x&&x.list?[{id:"c0",t:"Lessons",ls:x.list.map((l,i)=>({id:"l"+i,t:l.title||"",yt:l.yt||"",pdf:l.pdf||"",d:"",du:"",fr:false}))}]:[]);
 const lkey=l=>l.yt?"y:"+l.yt:"t:"+String(l.t||l.id||"").trim().toLowerCase();
