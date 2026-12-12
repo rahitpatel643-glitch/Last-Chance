@@ -776,6 +776,17 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #27c4d8;box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:pointer}
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #27c4d8;box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:pointer}
 input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:transparent}
+
+/* v101: premium popup */
+.lcp{position:fixed;inset:0;background:rgba(3,10,18,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:300;animation:lcpFade .2s ease-out both}
+.lcpb{width:min(88vw,360px);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),var(--card,#0b2238);border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:26px 22px 20px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:lcpIn .35s cubic-bezier(.22,.9,.3,1.15) both}
+.lcpi{width:62px;height:62px;border-radius:20px;margin:0 auto 14px;background:linear-gradient(135deg,#ff8a3d,#ffc83d);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 10px 24px rgba(255,160,40,.35)}
+.lcpb b{display:block;font:800 19px/1.3 var(--hd);color:var(--tx);margin-bottom:8px}
+.lcpb p{margin:0 0 18px;color:var(--mu);font-size:14.5px;line-height:1.6}
+.lcpk{width:100%;padding:13px;border-radius:99px;border:0;background:linear-gradient(120deg,#0f6f86,#27c4d8);color:#fff;font:700 15px var(--hd);box-shadow:0 10px 22px rgba(15,111,134,.35)}
+@keyframes lcpFade{from{opacity:0}to{opacity:1}}
+@keyframes lcpIn{from{opacity:0;transform:translate3d(0,24px,0) scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lcp,.lcpb{animation:none}}
 </style></head><body><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -973,6 +984,7 @@ const adminCtl=r=>{const bn=S.lang==="bn",isA=S.adm.includes(r.id)||S.owner===r.
 const wmClose=()=>{S.wmShow=0;S.wmDone=1;try{sessionStorage.setItem("lc_w","1")}catch(_){}};
 const welcomeH=()=>{const bn=S.lang==="bn",nm=((me()||{}).name||"").split(" ")[0],o=S.set,n=waNum();const msg=(bn?o.wmBn:o.wmEn)||o.wmBn||o.wmEn||(bn?`স্বাগতম ${nm}! STUDY BEETLE অ্যাপে আপনি একদম শূন্য থেকে ইংরেজি শিখতে পারবেন। ভিডিও লেসন দেখুন, PDF নোটস ডাউনলোড করুন, আর প্রতিদিন পড়ে স্ট্রিক ও XP জমান।`:`Welcome ${nm}! Learn English from zero with video lessons, downloadable PDF notes, daily streaks and XP.`);const cs=S.courses.map(c=>`<div class="wc" data-a="wo" data-id="${esc(c.id)}"><b>${esc(ti(c))}</b>${prH(c)}</div>`).join("");return `<div class="md"><div class="mb"><h2 style="margin-top:0">🎉 ${bn?"স্বাগতম!":"Welcome!"}</h2><p style="white-space:pre-line">${esc(msg)}</p><b>${bn?"আমাদের কোর্সগুলো":"Our courses"}</b>${cs}${n?`<a class="btn wab" href="${waTo(n,bn?"হ্যালো, আমি "+((me()||{}).name||"")+"। কোর্স সম্পর্কে জানতে চাই।":"Hello, I would like to know about the courses.")}" target="_blank" rel="noopener">${waIc(22,"#fff")} ${bn?"WhatsApp-এ জানুন":"Ask on WhatsApp"}</a>`:""}<button data-a="wcx" style="width:100%">${bn?"চালিয়ে যান":"Continue"}</button></div></div>`};
 const own=c=>c.free||mine().includes(c.id);
+const lcPop=(msg,t)=>{const d=document.createElement("div");d.className="lcp";d.innerHTML=`<div class="lcpb"><div class="lcpi">🎓</div><b>${esc(t||"একটু অপেক্ষা করুন")}</b><p>${esc(msg)}</p><button class="lcpk" type="button">ঠিক আছে</button></div>`;d.addEventListener("click",e=>{if(e.target===d||e.target.classList.contains("lcpk"))d.remove()});document.body.appendChild(d)};
 const hasPron=()=>S.courses.some(c=>catKey(c)==="Pronunciation"&&own(c));
 const gatedSp=c=>!!c&&catKey(c)==="Spelling"&&!own(c)&&!hasPron();
 const eff=c=>{if(c&&catKey(c)==="Spelling"&&!own(c)&&hasPron())return 1200;return(+c.dprice>0&&+c.dprice<+c.price)?c.dprice:c.price};
@@ -1038,7 +1050,7 @@ A.addEventListener("change",async e=>{try{const i=e.target.id,f=e.target.files&&
 document.addEventListener("click",async e=>{if(e.target.closest("a.pdf"))return;const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;if(a!=="sb")S.sb=0;else S.authPop=0;
  try{
  if(["pay","bn","sub","hsend","ldn","pn"].includes(a)&&needAuth()){}
- else if((a==="pay"||a==="bn"||a==="sub")&&gatedSp(S.courses.find(x=>x.id===(a==="bn"?id:S.cur)))){alert(S.lang==="bn"?"বানান কোর্স কিনতে আগে উচ্চারণ কোর্স নিতে হবে":"Pronunciation course is required before buying Spelling");return}
+ else if((a==="pay"||a==="bn"||a==="sub")&&gatedSp(S.courses.find(x=>x.id===(a==="bn"?id:S.cur)))){lcPop(S.lang==="bn"?"বানান কোর্স কিনতে আগে উচ্চারণ কোর্স নিতে হবে। উচ্চারণ কোর্স নিলে বানান কোর্স আপনার জন্য বিশেষ দামে পাওয়া যাবে।":"Please buy the Pronunciation course first. After that, Spelling is available at a special price.",S.lang==="bn"?"উচ্চারণ কোর্স আগে":"Pronunciation first");return}
  else if((a==="pay"||a==="bn"||a==="sub")&&needV()){alert(S.lang==="bn"?"আগে ইমেইল ভেরিফাই করুন (ইনবক্স বা স্প্যাম দেখুন)":"Please verify your email first (check inbox or spam)");return}
  else if(a==="lang")S.lang=S.lang==="bn"?"en":"bn";
  else if(a==="lt")S.lt=id;
