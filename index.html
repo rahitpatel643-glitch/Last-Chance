@@ -795,6 +795,11 @@ input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:tra
 [data-theme="light"] .lcpb p{color:#4f6674}
 .lcpi{margin:0 auto 18px!important}
 .lcpb b{margin-top:2px!important}
+
+/* v104: premium red FREE badge */
+.frb{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:7px 18px;border-radius:14px;background:linear-gradient(135deg,#ff2d3d 0%,#ff5a3c 100%);color:#fff;font:800 16px/1 var(--hd);letter-spacing:1px;text-transform:uppercase;border:1px solid rgba(255,255,255,.28);box-shadow:0 10px 22px rgba(255,45,61,.45),inset 0 1px 0 rgba(255,255,255,.35);text-shadow:0 1px 2px rgba(0,0,0,.25);overflow:hidden}
+.frb::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;animation:tshine 3s linear infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.frb::after{animation:none}}
 </style></head><body><div class="w" id="app">Loading…</div><div id="rc"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -997,7 +1002,7 @@ const lcAlert=m=>lcPop(String(m));
 const hasPron=()=>S.courses.some(c=>catKey(c)==="Pronunciation"&&own(c));
 const gatedSp=c=>!!c&&catKey(c)==="Spelling"&&!own(c)&&!hasPron();
 const eff=c=>{if(c&&catKey(c)==="Spelling"&&!own(c)&&hasPron())return 1200;return(+c.dprice>0&&+c.dprice<+c.price)?c.dprice:c.price};
-const prH=c=>c.free?`<span class="pr">${S.lang==="bn"?"ফ্রি":"FREE"}</span>`:`<span class="pr">₹${esc(eff(c))}</span>${eff(c)!==c.price?` <s class="mu">₹${esc(c.price)}</s> <span class="off">${Math.round((1-eff(c)/c.price)*100)}% OFF</span>`:""}`;
+const prH=c=>c.free?`<span class="frb">${S.lang==="bn"?"ফ্রি":"FREE"}</span>`:`<span class="pr">₹${esc(eff(c))}</span>${eff(c)!==c.price?` <s class="mu">₹${esc(c.price)}</s> <span class="off">${Math.round((1-eff(c)/c.price)*100)}% OFF</span>`:""}`;
 const ytId=u=>{const m=(u||"").match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:""};
 const popH=()=>{const pp=S.courses.filter(c=>c.pop);return pp.length?`<h2>🔥 ${S.lang==="bn"?"জনপ্রিয় কোর্স":"Popular courses"}</h2><div class="hs">${pp.map(cardH).join("")}</div>`:""};
 const adsH=()=>"";
