@@ -1266,7 +1266,7 @@ onAuthStateChanged(auth,u=>{S.ready=1;SUBS.splice(0).forEach(f=>f());
  db.collection("banners").onSnapshot(y=>{S.bn=y.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ordOf(a)-ordOf(b));render()});
  db.collection("courses").onSnapshot(x=>{S.courses=x.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));render()});
  db.doc("grants/"+S.uid).onSnapshot(x=>{S.grants[S.uid]=x.exists?x.data().ids||[]:[];render()});
- const upd=()=>{S.admin=!an&&(S.owner===S.uid||S.adm.includes(S.uid));
+ const upd=()=>{S.admin=!an&&!!document.documentElement.dataset.admOnly&&(S.owner===S.uid||S.adm.includes(S.uid));
   if(!st&&S.ownerLoaded&&S.admLoaded){st=1;
    if(S.admin){
     db.collection("requests").onSnapshot(y=>{S.allReq=y.docs.map(d=>({id:d.id,...d.data()}));S.reqs=S.allReq;S.loaded=1;mk();render()});
